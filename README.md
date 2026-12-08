@@ -1,41 +1,46 @@
 # Personal Website
 
-The personal site of Joshua Anojulu: publications, research, the software I have built,
-and how to reach me. It is a single static page with no build step and no dependencies,
-served by GitHub Pages at
+The personal site of Joshua Anojulu: research, publications, the software I have built, and
+how to reach me. It is a single static page with no build step and no dependencies, served
+by GitHub Pages at
 [joshua-anojulu.github.io/Personal-Website](https://joshua-anojulu.github.io/Personal-Website/).
 
-The page opens with one real result instead of a decoration: a chart from my SDSS
-calibration study showing how much purity four classifiers promised against how much they
-delivered for the faintest sources. Three models keep their promise; logistic regression
-promises 92% and delivers 77%. The numbers come straight from
-[`results/metrics_selection_agg.csv`](https://github.com/Joshua-Anojulu/sdss-photometric-calibration/blob/main/results/metrics_selection_agg.csv)
-in the study's repository.
+The page describes the same work four times, each time in more detail: one line, three
+sentences, every project, then the full record. A coastline drawn beside the text is
+surveyed again at each step, so it gains detail as you scroll and its measured length grows.
+That is the coastline paradox, and it is the point my research keeps returning to: what a
+result says depends on how finely you measure it.
+
+The coast is not decoration. `js/site.js` generates it from the page's own outline, one
+stretch of coast per entry, and the survey log beside it is measured from the line that was
+drawn.
 
 ## Design
 
-[`DESIGN.md`](DESIGN.md) is the design contract: palette, type, layout and the rules that
-keep the page honest. Read it before changing the visual layer.
+[`DESIGN.md`](DESIGN.md) is the design contract: the idea, the rules that keep the coast
+honest, how entries are marked up, palette, type and layout. Read it before changing the
+page.
 
 ## Built with
 
-- HTML, CSS and a small amount of JavaScript
-- [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) and
-  [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans) from Google Fonts
+- HTML, CSS and JavaScript, written with an AI coding agent
+- [Libre Caslon](https://fonts.google.com/specimen/Libre+Caslon+Text) and
+  [Barlow Semi Condensed](https://fonts.google.com/specimen/Barlow+Semi+Condensed) from
+  Google Fonts
 
 ## Project structure
 
 ```text
 .
-|-- index.html      the whole page, including the chart as inline SVG
+|-- index.html      the whole page, with a static copy of the finished chart
 |-- css/
-|   `-- styles.css  tokens, layout and the chart's load sequence
+|   `-- styles.css  tokens, layout, and the chart's styles for day and night
 |-- js/
-|   `-- site.js     the chart's load sequence and point readouts (optional)
+|   `-- site.js     reads the outline, generates the coast, follows the reader (optional)
 `-- DESIGN.md       the design contract
 ```
 
-`PLAN.md` and `PLAN-REVIEW-LOG.md` record the previous design and are kept for history.
+`PLAN.md` and `PLAN-REVIEW-LOG.md` record an earlier design and are kept for history.
 
 ## Running it locally
 
