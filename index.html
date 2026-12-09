@@ -8,7 +8,7 @@
 <meta property="og:title" content="Joshua Anojulu">
 <meta property="og:description" content="Research on when machine-learning results can be trusted, twelve accepted papers in 2026, and software people use.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F6F9F8'/%3E%3Cpath d='M16 0L16 5L22 11L11 19L18 26L16 32L26 32Q32 32 32 26L32 6Q32 0 26 0Z' fill='%23F1E3BD'/%3E%3Cpath d='M16 0L16 5L22 11L11 19L18 26L16 32' fill='none' stroke='%2314243A' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='11' cy='19' r='3' fill='%23A61E74'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F6F9F8'/%3E%3Cpath d='M16 3.5v5' stroke='%2314243A' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='11.5' r='3.6' fill='%23F1E3BD' stroke='%2314243A' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='21.2' r='7.4' fill='%23F1E3BD' stroke='%2314243A' stroke-width='1.8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
@@ -17,6 +17,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<canvas class="sea" id="sea" role="img" aria-label="A chart of the Mandelbrot set drawn as an island. Its coast gains detail as the page is read."></canvas>
 
 <div class="page">
   <main id="main">
@@ -25,74 +26,79 @@
       <div class="hero">
         <h1 id="one-line">Joshua Anojulu</h1>
         <p class="lede" data-node="root" data-label="Joshua Anojulu">I build software people use, and I test whether machine-learning results deserve the trust people give them.</p>
-        <p class="how">This page is drawn as a coast. Scroll, and it is surveyed again with a finer ruler: one line, then three sentences, then every project, then the full record.</p>
-        <p class="jump">Jump to <a href="#projects">the projects</a>, <a href="#publications">the publications</a>, <a href="#record">the full record</a> or <a href="#contact">contact</a>.</p>
-        <p class="actions">
-          <a class="button button-solid" href="mailto:joshanojulu@gmail.com">Email me</a>
-          <a class="button button-line" href="https://github.com/Joshua-Anojulu">See my code on GitHub</a>
-        </p>
+        <div class="stage" id="stage" aria-hidden="true"></div>
+        <div class="hero-note k">
+          <p class="how how-live">The chart behind this page is the Mandelbrot set, drawn here after <span data-m="n3">80</span> iterations. Scroll and it starts over as one smooth outline, then gains an iteration with every entry you read: one line, then three sentences, then every project, then the full record.</p>
+          <p class="how how-still">This page is built around a chart of the Mandelbrot set. In a browser that can draw it, the chart fills the window, starts as one smooth outline and gains an iteration with every entry you read: one line, then three sentences, then every project, then the full record.</p>
+          <p class="play-row"><button type="button" class="button button-line play" id="play" hidden>Watch the island grow</button></p>
+          <p class="jump">Jump to <a href="#projects">the projects</a>, <a href="#publications">the publications</a>, <a href="#record">the full record</a> or <a href="#contact">contact</a>.</p>
+          <p class="actions">
+            <a class="button button-solid" href="mailto:joshanojulu@gmail.com">Email me</a>
+            <a class="button button-line" href="https://github.com/Joshua-Anojulu">See my code on GitHub</a>
+          </p>
+        </div>
       </div>
     </section>
 
-    <section class="pass" data-pass="1" aria-labelledby="three-sentences">
-      <header class="pass-head">
+    <section class="pass sheet" data-pass="1" aria-labelledby="three-sentences">
+      <header class="pass-head k">
         <h2 id="three-sentences">In three sentences</h2>
-        <p class="measure">Second survey: <span data-m="n1">3</span> stretches, mean ruler <span data-m="ruler1">0.40</span>, measured length <span data-m="len1">1.19</span>.</p>
+        <p class="measure">By the end of this section the island has had <span data-m="n1">3</span> iterations and its land covers <span data-m="area1">4.15</span>.</p>
       </header>
       <div class="sentences">
-        <p class="sentence" id="r" data-node="r" data-label="Research"><b class="run-in">Research.</b> I study when machine-learning and AI-agent results can be trusted, with twelve papers accepted in 2026, six of them as first author, and supervised research under way at the University of North Texas and UNT Dallas.</p>
-        <p class="sentence" id="s" data-node="s" data-label="Software"><b class="run-in">Software.</b> I co-founded a dining app that more than 500 University of North Texas students use each day, lead the build of free SAT preparation with 10,000 users in more than 75 countries, and built a scholarship matcher on my own.</p>
-        <p class="sentence" id="t" data-node="t" data-label="School and teams"><b class="run-in">School and teams.</b> I am a senior at the Texas Academy of Mathematics and Science at the University of North Texas, where I lead fundraising for the solar car team, co-head the business organization's investment committee and captain varsity volleyball.</p>
+        <p class="sentence k" id="r" data-node="r" data-label="Research"><b class="run-in">Research.</b> I study when machine-learning and AI-agent results can be trusted, with twelve papers accepted in 2026, six of them as first author, and supervised research under way at the University of North Texas and UNT Dallas.</p>
+        <p class="sentence k" id="s" data-node="s" data-label="Software"><b class="run-in">Software.</b> I co-founded a dining app that more than 500 University of North Texas students use each day, lead the build of free SAT preparation with 10,000 users in more than 75 countries, and built a scholarship matcher on my own.</p>
+        <p class="sentence k" id="t" data-node="t" data-label="School and teams"><b class="run-in">School and teams.</b> I am a senior at the Texas Academy of Mathematics and Science at the University of North Texas, where I lead fundraising for the solar car team, co-head the business organization's investment committee and captain varsity volleyball.</p>
       </div>
     </section>
 
-    <section class="pass" data-pass="2" aria-labelledby="projects">
-      <header class="pass-head">
+    <section class="pass sheet" data-pass="2" aria-labelledby="projects">
+      <header class="pass-head k">
         <h2 id="projects">Project by project</h2>
-        <p class="measure">Third survey: <span data-m="n2">22</span> stretches, mean ruler <span data-m="ruler2">0.068</span>, measured length <span data-m="len2">1.49</span>.</p>
+        <p class="measure">By the end of this section the island has had <span data-m="n2">22</span> iterations and its land covers <span data-m="area2">1.71</span>.</p>
       </header>
         <section class="group" aria-labelledby="r-projects">
-          <h3 class="group-name" id="r-projects">Research</h3>
-          <article class="project" id="r0" data-node="r0" data-in="r" data-label="Accepted papers">
+          <h3 class="group-name k" id="r-projects">Research</h3>
+          <article class="project k" id="r0" data-node="r0" data-in="r" data-label="Accepted papers">
             <h4>Accepted papers</h4>
             <p class="where">Twelve accepted in 2026</p>
             <p class="what">Five first-author papers and a sixth accepted as a workshop poster, plus six as co-author. The full list is in <a href="#publications">the record</a>.</p>
           </article>
-          <article class="project" id="r1" data-node="r1" data-in="r" data-label="AI reliability">
+          <article class="project k" id="r1" data-node="r1" data-in="r" data-label="AI reliability">
             <h4>When results can be trusted</h4>
             <p class="where">Independent research in AI reliability with a co-author, 2026</p>
             <p class="what">I study when machine-learning and AI-agent results can be trusted, in genomics, LLM evaluation and scientific agents. Nine of the accepted papers come from this work.</p>
           </article>
-          <article class="project" id="r2" data-node="r2" data-in="r" data-label="Bacterial pathogenicity" data-status="open">
+          <article class="project k" id="r2" data-node="r2" data-in="r" data-label="Bacterial pathogenicity" data-status="open">
             <h4>Predicting whether bacteria cause disease</h4>
             <p class="where">Student researcher in Dr. Rajeev Azad's computational biology lab, University of North Texas, since May 2026</p>
             <p class="what">I compare protein-language-model embeddings for predicting bacterial pathogenicity from genomes. The work placed 3rd at the 2026 Texas Junior Academy of Science.</p>
           </article>
-          <article class="project" id="r3" data-node="r3" data-in="r" data-label="Flu forecasting" data-status="open">
+          <article class="project k" id="r3" data-node="r3" data-in="r" data-label="Flu forecasting" data-status="open">
             <h4>Forecasting flu season peaks</h4>
             <p class="where">Supervised by Dr. Subhro Mitra, University of North Texas at Dallas, since May 2026</p>
             <p class="what">A leave-one-season-out forecasting pipeline over 22 CDC influenza seasons, which Dr. Mitra now uses to teach his other students.</p>
             <p class="links"><a href="https://github.com/Joshua-Anojulu/influenza-season-forecasting">Code and results</a></p>
           </article>
-          <article class="project" id="r4" data-node="r4" data-in="r" data-label="Deforestation" data-status="open">
+          <article class="project k" id="r4" data-node="r4" data-in="r" data-label="Deforestation" data-status="open">
             <h4>Deforestation detection across biomes</h4>
             <p class="where">First author, unpublished manuscript, 2026</p>
             <p class="what">A classifier with 98.3% benchmark accuracy collapsed at 3 of 8 real deforestation frontiers, and a simple NDVI baseline still scored highest.</p>
             <p class="links"><a href="https://github.com/Joshua-Anojulu/satellite-deforestation-classifier">Code and results</a></p>
           </article>
-          <article class="project" id="r5" data-node="r5" data-in="r" data-label="Calibration" data-status="open">
+          <article class="project k" id="r5" data-node="r5" data-in="r" data-label="Calibration" data-status="open">
             <h4>Calibration under magnitude shift</h4>
             <p class="where">First author, unpublished manuscript, 2026</p>
             <p class="what">On 499,995 SDSS sources, strong classifiers stay calibrated as sources grow fainter, but recalibration fit on bright sources breaks on faint ones.</p>
             <p class="links"><a href="https://github.com/Joshua-Anojulu/Stellar-Classifier">Earlier robustness study</a></p>
           </article>
-          <article class="project" id="r6" data-node="r6" data-in="r" data-label="Drug screen" data-status="open">
+          <article class="project k" id="r6" data-node="r6" data-in="r" data-label="Drug screen" data-status="open">
             <h4>A drug screen that found nothing</h4>
             <p class="where">Independent study, June to July 2026</p>
             <p class="what">A docking screen of 77 compounds against SpyCEP, a protease of flesh-eating strep, failed its own positive control, so I retracted an earlier headline finding and reported the null result.</p>
             <p class="links"><a href="https://github.com/Joshua-Anojulu/SpyCEP-Drug-Discovery">Code and write-up</a></p>
           </article>
-          <article class="project" id="r7" data-node="r7" data-in="r" data-label="Vocabulary size" data-status="open">
+          <article class="project k" id="r7" data-node="r7" data-in="r" data-label="Vocabulary size" data-status="open">
             <h4>Vocabulary size in very small language models</h4>
             <p class="where">Independent study, paused at the pilot stage</p>
             <p class="what">Does a published law for compute-optimal vocabulary size hold below the range it was fitted on? There are no results yet.</p>
@@ -100,79 +106,79 @@
           </article>
         </section>
         <section class="group" aria-labelledby="s-projects">
-          <h3 class="group-name" id="s-projects">Software</h3>
-          <article class="project" id="s1" data-node="s1" data-in="s" data-label="EnsureCollege">
+          <h3 class="group-name k" id="s-projects">Software</h3>
+          <article class="project k" id="s1" data-node="s1" data-in="s" data-label="EnsureCollege">
             <h4>EnsureCollege</h4>
             <p class="where">Founder and sole developer, since June 2026</p>
             <p class="what">A college-planning app that matches students to 320 curated, source-verified scholarships, summer programs and competitions from one profile.</p>
             <p class="links"><a href="https://ensurecollege.com/">ensurecollege.com</a> <a href="https://github.com/Joshua-Anojulu/ensure-college">Code</a></p>
           </article>
-          <article class="project" id="s2" data-node="s2" data-in="s" data-label="Mean Eats">
+          <article class="project k" id="s2" data-node="s2" data-in="s" data-label="Mean Eats">
             <h4>Mean Eats</h4>
             <p class="where">Co-founder leading product, design, launch and growth, since November 2025</p>
             <p class="what">An iOS app for University of North Texas students with live menus from all five dining halls, used by more than 500 students a day.</p>
             <p class="links"><a href="https://apps.apple.com/us/app/mean-eats/id6778164060">App Store</a></p>
           </article>
-          <article class="project" id="s3" data-node="s3" data-in="s" data-label="GrindSAT">
+          <article class="project k" id="s3" data-node="s3" data-in="s" data-label="GrindSAT">
             <h4>GrindSAT</h4>
             <p class="where">Co-founder and lead developer, since July 2026</p>
             <p class="what">Free SAT preparation with no paywall and more than 4,800 practice questions, with 10,000 users in more than 75 countries.</p>
             <p class="links"><a href="https://grindsat.com/">grindsat.com</a></p>
           </article>
-          <article class="project" id="s4" data-node="s4" data-in="s" data-label="Sightline S1" data-status="open">
+          <article class="project k" id="s4" data-node="s4" data-in="s" data-label="Sightline S1" data-status="open">
             <h4>Sightline S1</h4>
             <p class="where">Co-founder and co-inventor, patent pending</p>
             <p class="what">Augmented-reality eyewear that overlays building models on active construction sites.</p>
           </article>
-          <article class="project" id="s5" data-node="s5" data-in="s" data-label="Internships">
+          <article class="project k" id="s5" data-node="s5" data-in="s" data-label="Internships">
             <h4>Internships</h4>
             <p class="where">Paesa, Coasta and JL&amp;J Consulting, 2026</p>
             <p class="what">Three software engineering internships: an AI assistant inside an offline-first desktop ERP, a startup's waitlist site as its sole frontend engineer, and a Spring Boot API for a client operations platform.</p>
           </article>
-          <article class="project" id="s6" data-node="s6" data-in="s" data-label="Open-source tools">
+          <article class="project k" id="s6" data-node="s6" data-in="s" data-label="Open-source tools">
             <h4>Open-source tools</h4>
             <p class="where">Four small tools on GitHub</p>
             <p class="what">Tools I wrote for my own work: two for AI coding agents, one for dictation and one for SAT practice.</p>
           </article>
         </section>
         <section class="group" aria-labelledby="t-projects">
-          <h3 class="group-name" id="t-projects">School and teams</h3>
-          <article class="project" id="t0" data-node="t0" data-in="t" data-label="TAMS">
+          <h3 class="group-name k" id="t-projects">School and teams</h3>
+          <article class="project k" id="t0" data-node="t0" data-in="t" data-label="TAMS">
             <h4>Texas Academy of Mathematics and Science</h4>
             <p class="where">Senior, expected graduation May 2027</p>
             <p class="what">An early-college residential program at the University of North Texas: full-time university coursework in place of grades 11 and 12.</p>
           </article>
-          <article class="project" id="t1" data-node="t1" data-in="t" data-label="Solar Car">
+          <article class="project k" id="t1" data-node="t1" data-in="t" data-label="Solar Car">
             <h4>TAMS Solar Car</h4>
             <p class="where">Fundraising and outreach lead, telemetry team, since August 2025</p>
             <p class="what">I lead fundraising for a 13-person team building a solar car for a race of more than 600 miles. More than $85,000 was raised during my time on the team.</p>
           </article>
-          <article class="project" id="t2" data-node="t2" data-in="t" data-label="Investment committee" data-status="open">
+          <article class="project k" id="t2" data-node="t2" data-in="t" data-label="Investment committee" data-status="open">
             <h4>Investment committee</h4>
             <p class="where">Co-head, TAMS Business Organization, since April 2026</p>
             <p class="what">One of two heads, selected by application. We are bringing a nonprofit that teaches high schoolers to invest to TAMS.</p>
           </article>
-          <article class="project" id="t3" data-node="t3" data-in="t" data-label="AI Edu-Hackathon" data-status="open">
+          <article class="project k" id="t3" data-node="t3" data-in="t" data-label="AI Edu-Hackathon" data-status="open">
             <h4>AI Edu-Hackathon</h4>
             <p class="where">Co-organizer and website developer, with Dallas AI, since 2026</p>
-            <p class="what">A four-track AI hackathon for high school and college students in Dallas, planned for spring 2027.</p>
+            <p class="what">A four-track AI hackathon for high school and college students in Dallas, planned for the first quarter of 2027.</p>
           </article>
-          <article class="project" id="t4" data-node="t4" data-in="t" data-label="Game On" data-status="open">
+          <article class="project k" id="t4" data-node="t4" data-in="t" data-label="Game On" data-status="open">
             <h4>Game On</h4>
             <p class="where">Head of outreach for the sports committee of HOPE (Helping Other People Everywhere), since 2025</p>
             <p class="what">I arranged HOPE's volunteer partnership with ACEing Autism's tennis program in Denton. Sessions have not started yet.</p>
           </article>
-          <article class="project" id="t5" data-node="t5" data-in="t" data-label="Varsity sports">
+          <article class="project k" id="t5" data-node="t5" data-in="t" data-label="Varsity sports">
             <h4>Varsity sports</h4>
             <p class="where">TAMS Sports Club, grades 11 and 12</p>
             <p class="what">Volleyball captain this year, and a player on the soccer, basketball, flag football and ultimate frisbee squads, which compete in University of North Texas intramural leagues.</p>
           </article>
-          <article class="project" id="t6" data-node="t6" data-in="t" data-label="Tuba, fencing, soccer">
+          <article class="project k" id="t6" data-node="t6" data-in="t" data-label="Tuba, fencing, soccer">
             <h4>Tuba, fencing and club soccer</h4>
             <p class="where">Prosper High School and local clubs, grades 9 and 10</p>
             <p class="what">Two seasons of tuba in a marching band that was a Bands of America Grand National finalist in 2024, and a year each of fencing and club soccer.</p>
           </article>
-          <article class="project" id="t7" data-node="t7" data-in="t" data-label="Honors">
+          <article class="project k" id="t7" data-node="t7" data-in="t" data-label="Honors">
             <h4>Honors</h4>
             <p class="where">2024 to 2026</p>
             <p class="what">Seven honors, among them 3rd place at the Texas Junior Academy of Science and a TAMS Summer Research Scholarship.</p>
@@ -180,14 +186,16 @@
         </section>
     </section>
 
-    <section class="pass" data-pass="3" aria-labelledby="record">
-      <header class="pass-head">
+    <div class="plate" aria-hidden="true"></div>
+
+    <section class="pass sheet" data-pass="3" aria-labelledby="record">
+      <header class="pass-head k">
         <h2 id="record">The record</h2>
-        <p class="measure">Fourth survey: <span data-m="n3">80</span> stretches, mean ruler <span data-m="ruler3">0.021</span>, measured length <span data-m="len3">1.69</span>.</p>
+        <p class="measure">By the end of this section the island has had <span data-m="n3">80</span> iterations and its land covers <span data-m="area3">1.56</span>.</p>
       </header>
         <section class="group" aria-labelledby="r-record">
-          <h3 class="group-name" id="r-record">Research</h3>
-          <div class="entry" id="rec-r0" data-of="r0">
+          <h3 class="group-name k" id="r-record">Research</h3>
+          <div class="entry k" id="rec-r0" data-of="r0">
             <h4 id="publications">Accepted papers</h4>
           <div class="pub-set">
             <h5>First author</h5>
@@ -217,7 +225,7 @@
             </ul>
           </div>
           </div>
-          <div class="entry" id="rec-r1" data-of="r1">
+          <div class="entry k" id="rec-r1" data-of="r1">
             <h4>When results can be trusted</h4>
             <ul class="lines">
               <li>A taxonomy lookup table that reads no DNA matches a published model's score on a bacterial-pathogenicity benchmark.</li>
@@ -225,7 +233,7 @@
               <li>AI coding agents write and run the analysis code on the Texas Advanced Computing Center's systems. Every reported number is generated by a script, and AI assistance is disclosed.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-r2" data-of="r2" data-status="open">
+          <div class="entry k" id="rec-r2" data-of="r2" data-status="open">
             <h4>Predicting whether bacteria cause disease</h4>
             <ul class="lines">
               <li>Compares PathogenFinder2 and ESM3 protein-language-model embeddings for predicting bacterial pathogenicity from genomes.</li>
@@ -233,7 +241,7 @@
               <li>Placed 3rd in Computer Science/Mathematics I at the Texas Junior Academy of Science 2026. A lab manuscript is in preparation.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-r3" data-of="r3" data-status="open">
+          <div class="entry k" id="rec-r3" data-of="r3" data-status="open">
             <h4>Forecasting flu season peaks</h4>
             <ul class="lines">
               <li>A reproducible, AI-assisted pipeline over 22 CDC influenza seasons, 19 of them modeled, with a leakage firewall audited clean across all 114 model fits.</li>
@@ -241,7 +249,7 @@
               <li>A simple cumulative-ILI regression beat the climatology baseline at every lead time: mean absolute error 0.92 against 1.34 at week 16.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-r4" data-of="r4" data-status="open">
+          <div class="entry k" id="rec-r4" data-of="r4" data-status="open">
             <h4>Deforestation detection across biomes</h4>
             <ul class="lines">
               <li>ResNet50 fine-tuned on EuroSAT to 98.3% test accuracy, then applied to two-date Sentinel-2 imagery across 8 deforestation frontiers in 3 biomes and scored against Global Forest Watch loss maps.</li>
@@ -249,7 +257,7 @@
               <li>Label-free AdaBN repaired every collapse, raising mean F1 from 0.17 to 0.25, but a simple NDVI baseline still scored highest at 0.34.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-r5" data-of="r5" data-status="open">
+          <div class="entry k" id="rec-r5" data-of="r5" data-status="open">
             <h4>Calibration under magnitude shift</h4>
             <ul class="lines">
               <li>Probability calibration of four classifiers, measured on 499,995 SDSS DR17 sources.</li>
@@ -257,14 +265,14 @@
               <li>An earlier robustness study on 100,000 SDSS objects: accuracy fell from 87% to about 52% under a brightness shift, and redshift leakage inflated accuracy by 10.5 points.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-r6" data-of="r6" data-status="open">
+          <div class="entry k" id="rec-r6" data-of="r6" data-status="open">
             <h4>A drug screen that found nothing</h4>
             <ul class="lines">
               <li>A reproducible ensemble-docking pipeline in AutoDock Vina and RDKit, with 270 automated tests, screening 77 compounds against two SpyCEP crystal structures.</li>
               <li>No compelling candidate and a failed positive control, so the earlier headline finding was retracted.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-r7" data-of="r7" data-status="open">
+          <div class="entry k" id="rec-r7" data-of="r7" data-status="open">
             <h4>Vocabulary size in very small language models</h4>
             <ul class="lines">
               <li>A preregistered test of the compute-optimal vocabulary predictor from <i>Scaling Laws with Vocabulary</i> (NeurIPS 2024).</li>
@@ -273,8 +281,8 @@
           </div>
         </section>
         <section class="group" aria-labelledby="s-record">
-          <h3 class="group-name" id="s-record">Software</h3>
-          <div class="entry" id="rec-s1" data-of="s1">
+          <h3 class="group-name k" id="s-record">Software</h3>
+          <div class="entry k" id="rec-s1" data-of="s1">
             <h4>EnsureCollege</h4>
             <ul class="lines">
               <li>320 opportunities, each curated and source-verified: 223 scholarships, 60 summer programs and 37 competitions.</li>
@@ -283,7 +291,7 @@
               <li>FastAPI, Postgres, Three.js and Vercel, with more than 400 automated tests. More than 1,000 visits from 12 countries.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-s2" data-of="s2">
+          <div class="entry k" id="rec-s2" data-of="s2">
             <h4>Mean Eats</h4>
             <ul class="lines">
               <li>On the App Store since June 2026.</li>
@@ -291,7 +299,7 @@
               <li>More than 500 daily active users.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-s3" data-of="s3">
+          <div class="entry k" id="rec-s3" data-of="s3">
             <h4>GrindSAT</h4>
             <ul class="lines">
               <li>More than 4,800 SAT-style practice questions, a filterable question bank and learning games.</li>
@@ -299,7 +307,7 @@
               <li>Built in partnership with SAT Made Easy, a 3,000-member SAT Discord community. I secured the partnership and run it.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-s4" data-of="s4" data-status="open">
+          <div class="entry k" id="rec-s4" data-of="s4" data-status="open">
             <h4>Sightline S1</h4>
             <ul class="lines">
               <li>A CAD model and software demo of eyewear that overlays building information models on construction sites, designed with my co-inventor.</li>
@@ -307,7 +315,7 @@
               <li>In-kind support from 2 construction firms that have seen the model and demo.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-s5" data-of="s5">
+          <div class="entry k" id="rec-s5" data-of="s5">
             <h4>Internships</h4>
             <ul class="lines">
               <li>Paesa, software engineering intern, remote, since July 2026: an AI assistant that answers questions over a company's live data, inside an offline-first desktop ERP for Indian GST compliance (Electron, React, TypeScript, SQLite).</li>
@@ -316,7 +324,7 @@
               <li>JL&amp;J Consulting, software engineering intern, August to November 2026: structured JSON logging with request correlation IDs, OpenAPI documentation for 6 endpoints, RFC 9457 error handling and health checks on a Java Spring Boot API.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-s6" data-of="s6">
+          <div class="entry k" id="rec-s6" data-of="s6">
             <h4>Open-source tools</h4>
             <ul class="lines">
               <li><a href="https://github.com/Joshua-Anojulu/plan-hardening">plan-hardening</a>: my fork of Claudex Loop (the original has more than 3,700 GitHub stars), which has a second AI model attack a coding plan before any code is written. The fork adds fallback reviewers for when Codex runs out of credits, and checks that catch a reviewer that writes files in read-only mode or approves without a real review. 55 automated tests.</li>
@@ -327,15 +335,15 @@
           </div>
         </section>
         <section class="group" aria-labelledby="t-record">
-          <h3 class="group-name" id="t-record">School and teams</h3>
-          <div class="entry" id="rec-t0" data-of="t0">
+          <h3 class="group-name k" id="t-record">School and teams</h3>
+          <div class="entry k" id="rec-t0" data-of="t0">
             <h4>Texas Academy of Mathematics and Science</h4>
             <ul class="lines">
               <li>Two years at TAMS after grades 9 and 10 at Prosper High School.</li>
               <li>This year: Linear Algebra, Multivariable Calculus, Computer Science II and Mechanics in the fall; Foundations of Computing, Electricity and Magnetism, and Numerical Analysis in the spring.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-t1" data-of="t1">
+          <div class="entry k" id="rec-t1" data-of="t1">
             <h4>TAMS Solar Car</h4>
             <ul class="lines">
               <li>A 13-person team building a solar car for a race of more than 600 miles. We entered the 2026 Solar Car Challenge.</li>
@@ -343,7 +351,7 @@
               <li>Co-built the battery dashboard on the telemetry team.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-t2" data-of="t2" data-status="open">
+          <div class="entry k" id="rec-t2" data-of="t2" data-status="open">
             <h4>Investment committee</h4>
             <ul class="lines">
               <li>Selected through a competitive application as one of two heads of the committee.</li>
@@ -351,7 +359,7 @@
               <li>Planning its launch at TAMS and a schoolwide simulated stock-market competition.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-t3" data-of="t3" data-status="open">
+          <div class="entry k" id="rec-t3" data-of="t3" data-status="open">
             <h4>AI Edu-Hackathon</h4>
             <ul class="lines">
               <li>Secured the partnership with Dallas AI in September 2026. It describes itself as North Texas's largest nonprofit AI forum, with more than 10,000 members.</li>
@@ -359,14 +367,14 @@
               <li>Planning the 4 tracks and logistics with a co-organizer and a committee of industry volunteers.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-t4" data-of="t4" data-status="open">
+          <div class="entry k" id="rec-t4" data-of="t4" data-status="open">
             <h4>Game On</h4>
             <ul class="lines">
               <li>Arranged the volunteer partnership between HOPE and ACEing Autism's Denton tennis program in September 2026.</li>
               <li>Joined a one-day HOPE farm cleanup.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-t5" data-of="t5">
+          <div class="entry k" id="rec-t5" data-of="t5">
             <h4>Varsity sports</h4>
             <ul class="lines">
               <li>The TAMS Sports Club selects its varsity squads by tryout. They compete in University of North Texas intramural leagues.</li>
@@ -374,7 +382,7 @@
               <li>Soccer: first in the residence-hall league standings in spring 2026, unbeaten in indoor play, and semifinals in fall 2026. Flag football: two league wins in fall 2026.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-t6" data-of="t6">
+          <div class="entry k" id="rec-t6" data-of="t6">
             <h4>Tuba, fencing and club soccer</h4>
             <ul class="lines">
               <li>Tuba in the Prosper High School band for both seasons. In 2024 the band performed at the UIL 6A State Marching Band Championships and was one of 12 finalists at the Bands of America Grand National Championships, placing 11th.</li>
@@ -384,7 +392,7 @@
               <li>Frisco Fusion club soccer in grade 10.</li>
             </ul>
           </div>
-          <div class="entry" id="rec-t7" data-of="t7">
+          <div class="entry k" id="rec-t7" data-of="t7">
             <h4>Honors</h4>
             <ul class="lines">
               <li>3rd Place, Computer Science/Mathematics I, Texas Junior Academy of Science, 2026</li>
@@ -399,23 +407,39 @@
         </section>
     </section>
 
-    <section class="pass" data-after-passes aria-labelledby="notes">
-      <header class="pass-head">
+    <div class="plate" data-after-passes aria-hidden="true"></div>
+
+    <section class="pass sheet" aria-labelledby="notes">
+      <header class="pass-head k">
         <h2 id="notes">Notes</h2>
       </header>
       <div class="notes">
-        <div class="note">
+        <div class="note k">
           <h3>How I work with AI</h3>
           <p>I write software and analysis code with AI coding agents: Claude Code, OpenAI Codex, Cursor and GitHub Copilot. In my research, every reported number is generated by a script, and AI assistance is disclosed. In my repositories, the agents' co-author lines are in the commit history. I run cross-model plan-and-review loops, in which one model plans or builds and a second reviews adversarially.</p>
         </div>
-        <div class="note">
+        <div class="note k">
           <h3>How the chart works</h3>
-          <p>The coastline drawn with this page is generated from the page's own outline. Each survey replaces every stretch of coast with one shorter stretch per entry beneath it, bent off the straight line, so the coast always has exactly as many stretches as the page has entries at that depth: <span data-m="n0">1</span>, then <span data-m="n1">3</span>, then <span data-m="n2">22</span>, then <span data-m="n3">80</span>.</p>
-          <p>Its measured length grows at every pass. That is the coastline paradox: the answer depends on the ruler, so a length means little until you say how it was measured. By Richardson's method this coast has a fractal dimension of about <span data-m="dim">1.13</span>. A straight line has dimension 1, and the west coast of Britain about 1.25.</p>
-          <p>I ask the same question of machine-learning results. One of my papers says it in its title: the verdict of a metadata baseline depends on its granularity.</p>
-          <p>Upright names mark work that is accepted, shipped or done. <span class="slant">Slanted names</span> mark work that is unpublished, pending or still planned, the way a nautical chart sets land features upright and water features slanted.</p>
+          <p>The chart behind this page is the Mandelbrot set, drawn as an island. For each point c, start at zero and repeat z &rarr; z&sup2; + c. Each repeat is one iteration. If z never runs away, the point is land. One iteration can tell very little, so the island starts as a smooth egg.</p>
+          <p>The page opens on the island after <span data-m="n3">80</span> iterations. Scroll and it starts over, then gains one iteration for every entry you read. Every earlier coast stays on the chart as a depth contour. The green fringe is land the next iteration will take away, the faint lines inside it are the coasts after that, and the darker ground is what survives every iteration the chart has tried: the set itself.</p>
+          <table class="log">
+            <caption>Survey log</caption>
+            <thead>
+              <tr><th scope="col">By the end of</th><th scope="col">Iterations</th><th scope="col">Land area</th></tr>
+            </thead>
+            <tbody>
+              <tr data-row="0"><th scope="row"><a href="#one-line">One line</a></th><td><span data-m="n0">1</span></td><td><span data-m="area0">12.5</span></td></tr>
+              <tr data-row="1"><th scope="row"><a href="#three-sentences">Three sentences</a></th><td><span data-m="n1">3</span></td><td><span data-m="area1">4.15</span></td></tr>
+              <tr data-row="2"><th scope="row"><a href="#projects">Projects</a></th><td><span data-m="n2">22</span></td><td><span data-m="area2">1.71</span></td></tr>
+              <tr data-row="3"><th scope="row"><a href="#record">The record</a></th><td><span data-m="n3">80</span></td><td><span data-m="area3">1.56</span></td></tr>
+            </tbody>
+          </table>
+          <p>The land settles toward an area of about 1.51, but the coast never settles. Its boundary is so intricate that it has dimension 2, so no ruler is fine enough to measure its length.</p>
+          <p>A new iteration only changes the coast at a finer scale than the last one did. So through the record the chart also moves in on one stretch of coast, until it is about <span data-m="near">45</span> times closer by the last line. Past the record it keeps going, to a spiral more than a thousand times closer than the whole island. However far in it goes, the same spiral keeps turning up.</p>
+          <p>How much of a result depends on how closely you look? I ask that of machine-learning results too. One of my papers says it in its title: the verdict of a metadata baseline depends on its granularity.</p>
+          <p>Titles set upright are work that is accepted, shipped or done. <span class="slant">Slanted titles</span> are work that is unpublished, pending or still planned, the way a nautical chart sets land features upright and water features slanted.</p>
         </div>
-        <div class="note" id="contact">
+        <div class="note k" id="contact">
           <h3>Contact</h3>
           <p>Email is the fastest way to reach me about research, the projects here, or anything else.</p>
           <p class="actions">
@@ -426,35 +450,25 @@
       </div>
     </section>
 
-    <footer class="site-footer">
+    <div class="plate plate-end" aria-hidden="true"></div>
+
+    <footer class="site-footer k">
       <p>Built in plain HTML, CSS and JavaScript with no framework, with an AI coding agent. Set in Libre Caslon and Barlow Semi Condensed. Updated December 2026.</p>
     </footer>
 
   </main>
 
-  <aside class="chart" id="chart" aria-label="Chart of this page">
-    <svg class="coast-svg" id="coast" viewBox="0 0 520 760" aria-hidden="true" focusable="false"><path class="c-shallows" d="M178 -20L178.0 44.0L171.0 50.4L168.3 58.7L172.8 70.1L169.9 78.3L155.0 81.4L151.2 89.2L158.4 101.7L144.4 105.2L152.1 117.9L146.9 125.1L134.2 129.1L137.2 139.8L147.2 149.5L154.7 160.8L159.6 173.9L150.7 178.9L147.0 187.1L145.8 196.7L131.5 197.7L118.3 201.1L108.1 212.2L111.9 226.5L129.4 231.4L131.8 246.6L118.8 249.8L109.6 261.1L96.0 262.7L102.1 277.6L115.4 286.8L108.7 295.2L99.0 299.8L114.1 298.3L120.5 314.1L134.7 314.3L144.6 323.1L158.7 323.9L164.2 340.3L178.0 341.5L186.6 358.9L174.7 377.2L180.3 394.8L196.6 391.0L212.9 389.1L228.9 396.3L235.3 409.1L247.3 413.7L261.5 414.9L270.4 424.2L269.1 439.7L286.3 446.5L284.3 462.3L293.3 473.0L284.3 481.7L271.9 482.9L268.1 491.9L261.9 499.0L254.4 505.1L258.0 520.1L275.1 528.7L274.3 545.9L259.2 543.1L248.8 556.3L234.8 557.2L247.0 570.1L253.0 586.8L236.4 581.3L222.2 588.1L208.1 595.4L213.6 606.3L221.2 616.7L212.4 630.6L221.8 640.7L220.4 653.0L218.3 663.6L211.2 670.0L197.1 670.6L194.0 680.4L194.3 692.9L188.2 700.1L178.0 704.0L178 780"></path><path class="c-land" d="M178 0L178.0 44.0L171.0 50.4L168.3 58.7L172.8 70.1L169.9 78.3L155.0 81.4L151.2 89.2L158.4 101.7L144.4 105.2L152.1 117.9L146.9 125.1L134.2 129.1L137.2 139.8L147.2 149.5L154.7 160.8L159.6 173.9L150.7 178.9L147.0 187.1L145.8 196.7L131.5 197.7L118.3 201.1L108.1 212.2L111.9 226.5L129.4 231.4L131.8 246.6L118.8 249.8L109.6 261.1L96.0 262.7L102.1 277.6L115.4 286.8L108.7 295.2L99.0 299.8L114.1 298.3L120.5 314.1L134.7 314.3L144.6 323.1L158.7 323.9L164.2 340.3L178.0 341.5L186.6 358.9L174.7 377.2L180.3 394.8L196.6 391.0L212.9 389.1L228.9 396.3L235.3 409.1L247.3 413.7L261.5 414.9L270.4 424.2L269.1 439.7L286.3 446.5L284.3 462.3L293.3 473.0L284.3 481.7L271.9 482.9L268.1 491.9L261.9 499.0L254.4 505.1L258.0 520.1L275.1 528.7L274.3 545.9L259.2 543.1L248.8 556.3L234.8 557.2L247.0 570.1L253.0 586.8L236.4 581.3L222.2 588.1L208.1 595.4L213.6 606.3L221.2 616.7L212.4 630.6L221.8 640.7L220.4 653.0L218.3 663.6L211.2 670.0L197.1 670.6L194.0 680.4L194.3 692.9L188.2 700.1L178.0 704.0L178 760L520 760L520 0Z"></path><path class="c-beyond" d="M178 0L178 44M178 704L178 760"></path><path class="c-ghost" d="M178.0 44.0L178.0 704.0" opacity="0.90"></path><path class="c-ghost" d="M178.0 44.0L99.0 299.8L293.3 473.0L178.0 704.0" opacity="0.90"></path><path class="c-ghost" d="M178.0 44.0L137.2 139.8L159.6 173.9L145.8 196.7L108.1 212.2L131.8 246.6L96.0 262.7L115.4 286.8L99.0 299.8L144.6 323.1L178.0 341.5L180.3 394.8L228.9 396.3L270.4 424.2L293.3 473.0L271.9 482.9L254.4 505.1L274.3 545.9L234.8 557.2L253.0 586.8L208.1 595.4L220.4 653.0L178.0 704.0" opacity="0.90"></path><path class="c-coast" pathLength="1" d="M178.0 44.0L171.0 50.4L168.3 58.7L172.8 70.1L169.9 78.3L155.0 81.4L151.2 89.2L158.4 101.7L144.4 105.2L152.1 117.9L146.9 125.1L134.2 129.1L137.2 139.8L147.2 149.5L154.7 160.8L159.6 173.9L150.7 178.9L147.0 187.1L145.8 196.7L131.5 197.7L118.3 201.1L108.1 212.2L111.9 226.5L129.4 231.4L131.8 246.6L118.8 249.8L109.6 261.1L96.0 262.7L102.1 277.6L115.4 286.8L108.7 295.2L99.0 299.8L114.1 298.3L120.5 314.1L134.7 314.3L144.6 323.1L158.7 323.9L164.2 340.3L178.0 341.5L186.6 358.9L174.7 377.2L180.3 394.8L196.6 391.0L212.9 389.1L228.9 396.3L235.3 409.1L247.3 413.7L261.5 414.9L270.4 424.2L269.1 439.7L286.3 446.5L284.3 462.3L293.3 473.0L284.3 481.7L271.9 482.9L268.1 491.9L261.9 499.0L254.4 505.1L258.0 520.1L275.1 528.7L274.3 545.9L259.2 543.1L248.8 556.3L234.8 557.2L247.0 570.1L253.0 586.8L236.4 581.3L222.2 588.1L208.1 595.4L213.6 606.3L221.2 616.7L212.4 630.6L221.8 640.7L220.4 653.0L218.3 663.6L211.2 670.0L197.1 670.6L194.0 680.4L194.3 692.9L188.2 700.1L178.0 704.0"></path><g class="c-ruler"><line x1="69.97217391792194" y1="44" x2="69.97217391792194" y2="57.91312231452601"></line><line x1="64.97217391792194" y1="44" x2="74.97217391792194" y2="44"></line><line x1="64.97217391792194" y1="57.91312231452601" x2="74.97217391792194" y2="57.91312231452601"></line><text text-anchor="end" x="74.97217391792194" y="74.913122314526">ruler 0.021</text></g><text class="c-branch" text-anchor="middle" style="font-size: 12.5px; letter-spacing: 0.22em;" transform="translate(463.0 171.9) rotate(90)" opacity="1.00">Research</text><text class="c-branch" text-anchor="middle" style="font-size: 12.5px; letter-spacing: 0.22em;" transform="translate(463.0 386.4) rotate(90)" opacity="1.00">Software</text><text class="c-branch" text-anchor="middle" style="font-size: 12.5px; letter-spacing: 0.22em;" transform="translate(463.0 588.5) rotate(90)" opacity="1.00">School and teams</text><g class="c-labels" opacity="1.00"><a tabindex="-1" href="#rec-r0"><path class="c-leader" d="M154.7 95.2L307.31132017283477 95.2L318.31132017283477 95.2"></path><text class="c-label" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="95.2">Accepted papers</text></a><a tabindex="-1" href="#rec-r1"><path class="c-leader" d="M151.0 155.1L307.31132017283477 155.1L318.31132017283477 155.1"></path><text class="c-label" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="155.1">AI reliability</text></a><a tabindex="-1" href="#rec-r2"><path class="c-leader" d="M148.9 182.8L307.31132017283477 182.1L318.31132017283477 182.1"></path><text class="c-label open" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="182.1">Bacterial pathogenicity</text></a><a tabindex="-1" href="#rec-r3"><path class="c-leader" d="M124.6 199.5L307.31132017283477 200.1L318.31132017283477 200.1"></path><text class="c-label open" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="200.1">Flu forecasting</text></a><a tabindex="-1" href="#rec-r4"><path class="c-leader" d="M120.9 229.0L307.31132017283477 229.0L318.31132017283477 229.0"></path><text class="c-label open" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="229.0">Deforestation</text></a><a tabindex="-1" href="#rec-r5"><path class="c-leader" d="M114.1 255.6L307.31132017283477 255.6L318.31132017283477 255.6"></path><text class="c-label open" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="255.6">Calibration</text></a><a tabindex="-1" href="#rec-r6"><path class="c-leader" d="M102.1 277.6L307.31132017283477 276.9L318.31132017283477 276.9"></path><text class="c-label open" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="276.9">Drug screen</text></a><a tabindex="-1" href="#rec-r7"><path class="c-leader" d="M108.7 295.2L307.31132017283477 294.9L318.31132017283477 294.9"></path><text class="c-label open" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="294.9">Vocabulary size</text></a><a tabindex="-1" href="#rec-s1"><path class="c-leader" d="M119.6 311.9L307.31132017283477 312.9L318.31132017283477 312.9"></path><text class="c-label" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="312.9">EnsureCollege</text></a><a tabindex="-1" href="#rec-s2"><path class="c-leader" d="M161.4 332.0L307.31132017283477 332.0L318.31132017283477 332.0"></path><text class="c-label" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="332.0">Mean Eats</text></a><a tabindex="-1" href="#rec-s3"><path class="c-leader" d="M180.9 367.7L307.31132017283477 367.7L318.31132017283477 367.7"></path><text class="c-label" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="367.7">GrindSAT</text></a><a tabindex="-1" href="#rec-s4"><path class="c-leader" d="M205.1 390.0L307.31132017283477 390.0L318.31132017283477 390.0"></path><text class="c-label open" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="390.0">Sightline S1</text></a><a tabindex="-1" href="#rec-s5"><path class="c-leader" d="M247.3 413.7L307.31132017283477 413.7L318.31132017283477 413.7"></path><text class="c-label" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="413.7">Internships</text></a><a tabindex="-1" href="#rec-s6"><path class="c-leader" d="M284.4 445.7L307.31132017283477 445.7L318.31132017283477 445.7"></path><text class="c-label" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="445.7">Open-source tools</text></a><a tabindex="-1" href="#rec-t0"><path class="c-leader" d="M284.3 481.7L307.31132017283477 479.6L318.31132017283477 479.6"></path><text class="c-label" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="479.6">TAMS</text></a><a tabindex="-1" href="#rec-t1"><path class="c-leader" d="M265.0 495.4L307.31132017283477 497.6L318.31132017283477 497.6"></path><text class="c-label" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="497.6">Solar Car</text></a><a tabindex="-1" href="#rec-t2"><path class="c-leader" d="M267.4 524.8L307.31132017283477 524.8L318.31132017283477 524.8"></path><text class="c-label open" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="524.8">Investment committee</text></a><a tabindex="-1" href="#rec-t3"><path class="c-leader" d="M254.4 549.2L307.31132017283477 549.2L318.31132017283477 549.2"></path><text class="c-label open" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="549.2">AI Edu-Hackathon</text></a><a tabindex="-1" href="#rec-t4"><path class="c-leader" d="M247.0 570.1L307.31132017283477 568.2L318.31132017283477 568.2"></path><text class="c-label open" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="568.2">Game On</text></a><a tabindex="-1" href="#rec-t5"><path class="c-leader" d="M230.0 584.4L307.31132017283477 586.2L318.31132017283477 586.2"></path><text class="c-label" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="586.2">Varsity sports</text></a><a tabindex="-1" href="#rec-t6"><path class="c-leader" d="M216.5 624.1L307.31132017283477 624.1L318.31132017283477 624.1"></path><text class="c-label" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="624.1">Tuba, fencing, soccer</text></a><a tabindex="-1" href="#rec-t7"><path class="c-leader" d="M195.8 674.7L307.31132017283477 674.7L318.31132017283477 674.7"></path><text class="c-label" dominant-baseline="middle" style="font-size: 13px;" x="323.31132017283477" y="674.7">Honors</text></a></g></svg>
-    <div class="chart-notes" id="chart-notes">
-      <table class="log">
-        <caption>Survey log</caption>
-        <thead>
-          <tr><th scope="col">Pass</th><th scope="col">Stretches</th><th scope="col">Ruler</th><th scope="col">Length</th></tr>
-        </thead>
-        <tbody>
-          <tr data-row="0"><td><a href="#one-line">1 One line</a></td><td><span data-m="n0">1</span></td><td><span data-m="ruler0">1.00</span></td><td><span data-m="len0">1.00</span></td></tr>
-          <tr data-row="1"><td><a href="#three-sentences">2 Three sentences</a></td><td><span data-m="n1">3</span></td><td><span data-m="ruler1">0.40</span></td><td><span data-m="len1">1.19</span></td></tr>
-          <tr data-row="2"><td><a href="#projects">3 Projects</a></td><td><span data-m="n2">22</span></td><td><span data-m="ruler2">0.068</span></td><td><span data-m="len2">1.49</span></td></tr>
-          <tr data-row="3"><td><a href="#record">4 The record</a></td><td><span data-m="n3">80</span></td><td><span data-m="ruler3">0.021</span></td><td><span data-m="len3">1.69</span></td></tr>
-        </tbody>
-        <tfoot>
-          <tr><td colspan="4">Fractal dimension (Richardson's method): <span data-m="dim">1.13</span></td></tr>
-        </tfoot>
-      </table>
-      <p class="now" id="now" aria-hidden="true"><span class="now-pass" id="now-pass"></span><span class="now-place" id="now-place"></span><span class="now-length" id="now-length"></span></p>
-      <p class="key">Upright names: accepted, shipped or done. <i>Slanted names: unpublished, pending or planned.</i></p>
-    </div>
+  <aside class="still">
+    <figure>
+      <picture>
+        <source srcset="img/island-night.png" media="(prefers-color-scheme: dark)">
+        <img src="img/island-day.png" width="640" height="720" alt="The Mandelbrot set drawn as an island on a nautical chart after 80 iterations, with every earlier coast left as a depth contour.">
+      </picture>
+      <figcaption>The island after 80 iterations. In a browser that can draw it live, it gains an iteration with every entry you read.</figcaption>
+    </figure>
   </aside>
 </div>
+<p class="readout" id="readout" aria-hidden="true"><span class="now-count" id="now-count"></span><span class="now-scale" id="now-scale"></span><span class="now-place" id="now-place"></span></p>
 
 <script src="js/site.js"></script>
 </body>
