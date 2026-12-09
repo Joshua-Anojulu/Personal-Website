@@ -1,73 +1,99 @@
 # Design contract: Personal-Website
 
-Revised December 2026. This replaces the October "calibration chart" contract.
+Revised December 2026. This replaces the "coastline" contract from earlier in December and the
+October "calibration chart" contract.
 
 ## Idea
 
 My research keeps arriving at the same point: what a result says depends on how finely you
 measure it. One of my papers has it in the title: the verdict of a baseline depends on its
-granularity. The page is built on the oldest picture of that idea, the coastline paradox.
-Measure a coast with a shorter ruler and it gets longer.
+granularity. The page is built on the clearest picture of that idea I know, the Mandelbrot
+set. Its rule fits on one line: for a point c, start at zero and repeat z -> z*z + c, and see
+whether z runs away. How much of its coast you can see depends only on how many times you
+are willing to repeat the rule.
 
-So the page describes the same person four times, each time with a finer ruler: one line,
-then three sentences, then every project, then the full record. A coastline drawn beside the
-text is surveyed again at each step and gains detail as you scroll.
+So the page describes the same person four times, each time in more detail: one line, then
+three sentences, then every project, then the full record. The page itself is a chart: the
+Mandelbrot set, drawn as an island, fills the window behind the text. It opens on the
+finished island. Scrolling winds it back to a smooth egg, and from there its coast gains
+detail with every entry the reader reads.
 
 ## The one bold element
 
-The coast. Everything else on the page stays quiet so that it is the thing people remember.
-Do not add a second showpiece.
+The chart. It is the page's background at every width, and everything else stays quiet so
+that it is the thing people remember. Do not add a second showpiece.
 
-Rules for the coast:
+Rules for the chart:
 
-- It is generated from the page's own outline by `js/site.js`. Every entry is one stretch of
-  coast, and each survey pass replaces a stretch with one shorter stretch per entry beneath
-  it. Never draw or adjust the line by hand, and never add detail that is not an entry.
-- The survey log is measured from the drawn line: stretches, mean ruler (length divided by
-  stretches) and length, all in units of the first straight survey. The fractal dimension is
-  a least-squares fit of Richardson's relation, length ~ ruler^(1 - D), over the four passes.
-  If a number looks wrong, fix the outline or the code, not the number.
-- `SEED` in `js/site.js` picks which coast the outline produces. It was chosen once. Changing
-  it redraws everything, so do not change it casually.
-- Upright names are work that is accepted, shipped or done. Slanted names are work that is
+- It is computed, never drawn. `js/site.js` renders the set in a WebGL fragment shader. The
+  land after N iterations is every point whose smooth escape level is above N. Nothing is
+  added to the coast by hand.
+- The iterations come from the page. Each entry is one iteration, and the script counts the
+  entries in the markup: 1 line, 3 sentences, 22 projects, 80 lines of record. Add an entry
+  and the island gains an iteration.
+- The first screen is the exception, and it says so. When the page opens, the island grows
+  from one iteration to the last count (80) in about four seconds and rests there, so the
+  page lands on the finished island and not on an egg. As the first screen scrolls away the
+  count winds back to 1, and the reading starts from there. The opening paragraph tells the
+  reader this.
+- Every earlier coast stays on the chart as a depth contour. On the land, the green fringe is
+  the ground the next iteration removes, the faint lines are the next few coasts, and the buff
+  ground is what survives every iteration the chart tries (160 for the whole island, 80 more
+  than the count once it has moved in). That is the set itself, to within the width of a line.
+- New iterations only change the coast at a finer scale. So through the record the chart
+  also moves in on one point of the coast (`TARGET`, the centre of a spiral), until it is
+  `NEAR` times closer at the last line. Past the record it keeps going to `DEEP` times closer
+  and `LAST` iterations. These constants were chosen once; changing them redraws the whole
+  second half of the page.
+- One button under the opening paragraph, "Watch the island grow", plays the whole page as a
+  preview of about twelve seconds: the island grows to its last iteration, then the chart
+  moves in to the spiral, then it returns to where the reader is. That preview and the four
+  seconds of growth when the page opens are the only motion on the page that the reader's
+  own scrolling does not drive.
+- The numbers are measured. The land areas in the survey log are counted on a grid by
+  `landArea()` in the script. If a number looks wrong, fix the code, not the number.
+- Upright titles are work that is accepted, shipped or done. Slanted titles are work that is
   unpublished, pending or still planned. This follows the chart convention of upright
   lettering for land and slanted lettering for water. It is set with `data-status="open"`,
   and it must stay honest: when a status changes, change the attribute.
-- The page must be complete without JavaScript. The chart and the numbers in `index.html`
-  are a snapshot of the finished survey; the script redraws and recomputes them on load.
+- The page must be complete without JavaScript. `index.html` carries the numbers, and
+  `img/` holds a still of the island at 80 iterations for wide screens that cannot draw it.
 
 ## How the outline is marked up
 
 | Attribute | Where | Meaning |
 |---|---|---|
-| `data-pass="0"` to `"3"` | the four sections | the four survey passes |
-| `data-node`, `data-label` | the lede, the three sentences, each project | an entry and its name on the chart |
+| `data-pass="0"` to `"3"` | the four sections | the four passes |
+| `data-node`, `data-label` | the lede, the three sentences, each project | an entry and its name in the readout |
 | `data-in` | each project | the sentence it belongs under (`r`, `s` or `t`) |
 | `data-status="open"` | a project and its record block | slanted: unpublished, pending or planned |
 | `data-of` | each block in the record | the project whose lines these are; every `li` is one entry |
-| `data-m` | numbers in the text and the log | filled in by the script from the measured coast |
+| `data-after-passes` | the notes | where the chart goes on by itself |
+| `data-m` | numbers in the text and the survey log | filled in by the script |
 
 To add a project, add an `article` in "Project by project" and a matching `data-of` block in
-"The record", in the same order. To add a fact, add an `li`. The coast grows a stretch by
-itself. Afterwards, refresh the snapshot for readers without JavaScript: open the page at
-desktop width, scroll to the end, run `copy(document.getElementById('coast').outerHTML)` in
-the console, paste it over the `svg` in `index.html`, and update the `data-m` numbers from
-the survey log.
+"The record", in the same order. To add a fact, add an `li`. The island gains the iterations
+by itself. Afterwards, open the page, read the new numbers from the survey log in the notes,
+and copy them into the `data-m` spans in `index.html` so that readers without JavaScript see
+the same figures.
 
 ## Palette
 
-A nautical chart by day, and the dimmed palette a bridge display uses at night.
+A nautical chart by day, and the dimmed palette a bridge display uses at night. The shader
+reads these tokens from the stylesheet, so the chart and the page cannot drift apart.
 
 | Token | Day | Night | Use |
 |---|---|---|---|
 | `--paper` | `#F6F9F8` | `#0C151E` | deep water, and the page |
 | `--shallows` | `#D5E7EE` | `#173446` | the tint along the coast |
-| `--land` | `#F1E3BD` | `#2C2B21` | chart buff |
+| `--land` | `#F1E3BD` | `#3A3728` | chart buff: ground that survives every iteration tried |
+| `--low` | `#F7F0DB` | `#25261F` | ground that later iterations remove |
+| `--tidal` | `#D6E4C8` | `#22382D` | chart green: ground the next iteration removes |
 | `--ink` | `#14243A` | `#DCE5EC` | text and the coast |
-| `--ink-soft` | `#4B5B72` | `#9FB1C0` | secondary text, leaders |
+| `--ink-soft` | `#4B5B72` | `#9FB1C0` | secondary text |
 | `--magenta` | `#A61E74` | `#EC8CCB` | chart magenta: links, measurements, where you are |
 | `--rule` | `#C8D5DB` | `#263643` | section separators |
-| `--ghost` | `#8498A6` | `#5F788A` | the earlier, coarser surveys |
+| `--ghost` | `#8498A6` | `#5F788A` | earlier coasts, and the coasts still to come |
 
 Magenta means one thing: a measurement or the reader's position. Do not use it as decoration.
 
@@ -76,17 +102,26 @@ Magenta means one thing: a measurement or the reader's position. Do not use it a
 - Libre Caslon Display for the name and section titles.
 - Libre Caslon Text for everything that is read. Its italic carries meaning (see above), so
   do not use italic for emphasis.
-- Barlow Semi Condensed for anything measured or labelled: the chart, the survey log, dates
+- Barlow Semi Condensed for anything measured or labelled: the readout, the survey log, dates
   and roles, links. Tabular figures. No capitals for labels and no monospace.
 
 ## Layout
 
-- Wide screens: text on the left, set in open water; the coast runs down the right and the
-  land runs off the edge of the page. The chart column holds the coast, the project names,
-  the ruler and the survey log, and stays in view while the text scrolls.
-- Narrow screens: the coast becomes a strip that stays at the top, with one line saying
-  which pass and which entry the reader is on.
-- No cards, no numbered markers, no arrows on links.
+- One canvas, fixed behind everything and the size of the window, carries the chart at every
+  width. Nothing else on the page has a background picture.
+- Text clears a soft patch of the chart around itself: paper colour with feathered edges, so
+  the linework fades out before it reaches a word. On wide screens each section is one
+  sheet on the left and the island keeps to the right of it. On narrow screens each block
+  of text is its own patch, the island sits in the middle of the window behind them, and it
+  shows through the gaps between blocks (`--window`).
+- The name and the first line are the only text without a patch. They sit on open water.
+- Between the projects and the record, after the record, and at the very end, the page
+  leaves a stretch with no text (`.plate`). There the island takes the middle of the window
+  and the chart has the screen to itself. The page ends on the spiral.
+- A small readout says how many iterations the island has had, which entry the reader is
+  on and how close the chart is: in the top corner on wide screens, along the bottom edge
+  on narrow ones.
+- No cards, no borders around text, no numbered markers, no arrows on links.
 
 ## Copy
 
@@ -99,8 +134,15 @@ have been told anything the record does not support.
 ## Quality floor
 
 - No horizontal scroll at 360 px.
-- Visible keyboard focus everywhere. The chart's names are pointer shortcuts only; the
-  headings and the survey log are the keyboard route.
-- `prefers-reduced-motion` turns off the load sequence and smooth scrolling, and the coast
-  steps from pass to pass instead of bending.
+- Visible keyboard focus everywhere. The chart is a picture with a text label. Nothing in it
+  is needed to read or navigate the page.
+- Text never sits on the chart without its patch, except the name and first line on open
+  water. During the preview the chart stops short of those two.
+- `prefers-reduced-motion` turns off smooth scrolling, the growth when the page opens, the
+  move in on the coast, the glide to the middle of the window and the preview button: the
+  chart shows the whole island throughout and changes one whole iteration at a time.
+- The preview stops on Escape, on a second press of its button, or when the reader scrolls
+  away from it.
+- Close in, every pixel costs hundreds of repetitions. While the page is moving the chart
+  draws a draft at half resolution, and the fair copy when it stops.
 - Text contrast at least 4.5:1 in both palettes.
