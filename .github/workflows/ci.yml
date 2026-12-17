@@ -20,10 +20,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Page structure
+      - name: Page structure and script syntax
         run: python3 tests/check_site.py
-      - name: Script syntax
-        run: node --check js/site.js
 
   smoke:
     name: Browser smoke test
