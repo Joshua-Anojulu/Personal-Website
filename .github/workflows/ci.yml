@@ -1,0 +1,42 @@
+name: Checks
+
+# GitHub Pages serves main, so these run before anything reaches it.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  static:
+    name: Static checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Page structure
+        run: python3 tests/check_site.py
+      - name: Script syntax
+        run: node --check js/site.js
+
+  smoke:
+    name: Browser smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright and Pillow
+        run: pip install playwright pillow
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: The chart paints and nothing throws
+        run: python tests/smoke.py
