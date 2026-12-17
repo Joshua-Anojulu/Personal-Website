@@ -3,6 +3,10 @@
 Revised December 2026. This replaces the "coastline" contract from earlier in December and the
 October "calibration chart" contract.
 
+Changed on 2026-12-17 at the owner's request: the readout, the "Watch the island grow" preview
+button, the "By the end of this section" line under each heading and the footer were removed.
+The second pass is headed "About me". Do not bring any of these back without being asked.
+
 ## Idea
 
 My research keeps arriving at the same point: what a result says depends on how finely you
@@ -45,11 +49,8 @@ Rules for the chart:
   `NEAR` times closer at the last line. Past the record it keeps going to `DEEP` times closer
   and `LAST` iterations. These constants were chosen once; changing them redraws the whole
   second half of the page.
-- One button under the opening paragraph, "Watch the island grow", plays the whole page as a
-  preview of about twelve seconds: the island grows to its last iteration, then the chart
-  moves in to the spiral, then it returns to where the reader is. That preview and the four
-  seconds of growth when the page opens are the only motion on the page that the reader's
-  own scrolling does not drive.
+- There is no preview button. The four seconds of growth when the page opens are the only
+  motion on the page that the reader's own scrolling does not drive.
 - The numbers are measured. The land areas in the survey log are counted on a grid by
   `landArea()` in the script. If a number looks wrong, fix the code, not the number.
 - Upright titles are work that is accepted, shipped or done. Slanted titles are work that is
@@ -64,7 +65,7 @@ Rules for the chart:
 | Attribute | Where | Meaning |
 |---|---|---|
 | `data-pass="0"` to `"3"` | the four sections | the four passes |
-| `data-node`, `data-label` | the lede, the three sentences, each project | an entry and its name in the readout |
+| `data-node`, `data-label` | the lede, the three sentences, each project | an entry and its name |
 | `data-in` | each project | the sentence it belongs under (`r`, `s` or `t`) |
 | `data-status="open"` | a project and its record block | slanted: unpublished, pending or planned |
 | `data-of` | each block in the record | the project whose lines these are; every `li` is one entry |
@@ -102,7 +103,7 @@ Magenta means one thing: a measurement or the reader's position. Do not use it a
 - Libre Caslon Display for the name and section titles.
 - Libre Caslon Text for everything that is read. Its italic carries meaning (see above), so
   do not use italic for emphasis.
-- Barlow Semi Condensed for anything measured or labelled: the readout, the survey log, dates
+- Barlow Semi Condensed for anything measured or labelled: the survey log, dates
   and roles, links. Tabular figures. No capitals for labels and no monospace.
 
 ## Layout
@@ -118,9 +119,8 @@ Magenta means one thing: a measurement or the reader's position. Do not use it a
 - Between the projects and the record, after the record, and at the very end, the page
   leaves a stretch with no text (`.plate`). There the island takes the middle of the window
   and the chart has the screen to itself. The page ends on the spiral.
-- A small readout says how many iterations the island has had, which entry the reader is
-  on and how close the chart is: in the top corner on wide screens, along the bottom edge
-  on narrow ones.
+- No readout. Nothing on the chart labels the iteration count, the position or the scale.
+  The survey log in the notes holds the numbers.
 - No cards, no borders around text, no numbered markers, no arrows on links.
 
 ## Copy
@@ -137,12 +137,10 @@ have been told anything the record does not support.
 - Visible keyboard focus everywhere. The chart is a picture with a text label. Nothing in it
   is needed to read or navigate the page.
 - Text never sits on the chart without its patch, except the name and first line on open
-  water. During the preview the chart stops short of those two.
+  water.
 - `prefers-reduced-motion` turns off smooth scrolling, the growth when the page opens, the
-  move in on the coast, the glide to the middle of the window and the preview button: the
+  move in on the coast and the glide to the middle of the window: the
   chart shows the whole island throughout and changes one whole iteration at a time.
-- The preview stops on Escape, on a second press of its button, or when the reader scrolls
-  away from it.
 - Close in, every pixel costs hundreds of repetitions. While the page is moving the chart
   draws a draft at half resolution, and the fair copy when it stops.
 - Text contrast at least 4.5:1 in both palettes.
