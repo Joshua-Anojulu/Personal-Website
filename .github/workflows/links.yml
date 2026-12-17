@@ -1,0 +1,28 @@
+name: External links
+
+# Finds links that have died since they were written. No agent involved.
+# GitHub pauses scheduled workflows in a public repository after 60 days without activity;
+# if this stops running, that is why. Re-enable it on the Actions tab.
+on:
+  schedule:
+    - cron: "17 14 * * 1"   # Mondays, 14:17 UTC
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/links.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Check external links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          # 403, 429 and 999 are sites refusing a bot, not dead pages.
+          args: --no-progress --max-retries 2 --timeout 20 --accept 200,206,403,429,999 index.html README.md
+          fail: true
