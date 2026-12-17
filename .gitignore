@@ -1,6 +1,14 @@
 .agents/
-.claude/
 .codex/
+
+# Claude Code: shared config is committed so cloud sessions get it. Per-machine files stay local.
+.claude/*
+!.claude/settings.json
+!.claude/agents/
+!.claude/skills/
+!.claude/rules/
+!.claude/hooks/
+CLAUDE.local.md
 server.*.log
 
 # OMC operational state, not part of the site
