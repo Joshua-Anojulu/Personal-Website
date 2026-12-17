@@ -11,7 +11,7 @@ set, drawn as an island on a nautical chart, fills the window behind the text. I
 the finished island, winds back to a smooth egg as you start to scroll, and then gains an
 iteration with every entry you read. Through the record the chart also moves in on one
 stretch of coast, and the page ends on a spiral more than a thousand times closer than the
-whole island. A button at the top plays the whole thing in about twelve seconds.
+whole island.
 
 That is the point my research keeps returning to: what a result says depends on how finely
 you measure it.
