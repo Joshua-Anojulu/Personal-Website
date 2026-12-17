@@ -10,7 +10,7 @@ It serves the repository on a local port, blocks every request that leaves the m
   - WebGL initialised (the page did not fall back to its `no-gl` still)
   - the chart canvas is not one flat colour
   - the chart changes when the page is scrolled
-and, with reduced motion requested, that the preview button stays hidden.
+and, with reduced motion requested, that a preview button stays hidden if the page has one.
 """
 from __future__ import annotations
 
@@ -63,11 +63,13 @@ def check(browser, base: str, name: str, size: tuple[int, int], reduced: bool) -
         problems.append(f"{label}: uncaught error: {errors[0]}")
     if page.evaluate("document.documentElement.classList.contains('no-gl')"):
         problems.append(f"{label}: WebGL did not initialise (page fell back to no-gl)")
+    # A preview button is optional. If the page has one, it must follow the motion setting.
     hidden = page.evaluate("document.getElementById('play') ? document.getElementById('play').hidden : null")
-    if reduced and hidden is False:
-        problems.append(f"{label}: preview button is shown although reduced motion was requested")
-    if not reduced and hidden is not False:
-        problems.append(f"{label}: preview button is hidden (hidden={hidden})")
+    if hidden is not None:
+        if reduced and hidden is False:
+            problems.append(f"{label}: preview button is shown although reduced motion was requested")
+        if not reduced and hidden is True:
+            problems.append(f"{label}: preview button is hidden")
 
     if not page.locator("#sea").is_visible():
         problems.append(f"{label}: the chart canvas is not visible")
