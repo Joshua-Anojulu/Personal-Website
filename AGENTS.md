@@ -18,14 +18,13 @@ alone. When a status changes, it gets its exact new word.
 ## Checks
 
 ```bash
-python3 tests/check_site.py   # ids, in-page links, local files, alt text. No network.
-node --check js/site.js       # syntax
+python3 tests/check_site.py   # ids, in-page links, local files, alt text, script syntax. No network.
 python3 tests/smoke.py        # browser: the chart paints, nothing throws (needs playwright and pillow)
 ```
 
-Run the first two before you call a change done, and the smoke test for anything that touches
-`js/site.js`, the canvas or the layout. Report the command and its output. CI runs all three
-on every pull request.
+Run the first before you call a change done, and the smoke test for anything that touches
+`js/site.js`, the canvas or the layout. Report the command and its output. CI runs both on
+every pull request.
 
 ## Git
 

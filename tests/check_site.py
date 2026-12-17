@@ -4,11 +4,15 @@
 Run from the repository root:  python3 tests/check_site.py
 
 Fails (exit 1) on: duplicate ids, in-page links that point nowhere, local files that are
-referenced but missing, images without alt text, and new-tab links without rel="noopener".
+referenced but missing, images without alt text, new-tab links without rel="noopener", and
+a script under js/ that does not parse (needs `node`).
 """
 from __future__ import annotations
 
+import re
+import subprocess
 import sys
+import tempfile
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
@@ -42,6 +46,29 @@ class Collector(HTMLParser):
             self.problems.append(f"line {line}: target=_blank without rel=noopener ({a.get('href')})")
 
 
+IS_MODULE = re.compile(r"^\s*(import|export)\b", re.M)
+
+
+def syntax_error(f: Path) -> str | None:
+    """Return node's complaint, or None if the file parses.
+
+    `node --check file.js` exits 0 for a file that uses import/export and also contains a
+    syntax error, so a file with module syntax is checked through a temporary .mjs copy.
+    """
+    text = f.read_text(encoding="utf-8")
+    if f.suffix == ".mjs" or IS_MODULE.search(text):
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / (f.stem + ".mjs")
+            copy.write_text(text, encoding="utf-8")
+            r = subprocess.run(["node", "--check", str(copy)], capture_output=True, text=True)
+    else:
+        r = subprocess.run(["node", "--check", str(f)], capture_output=True, text=True)
+    if r.returncode == 0:
+        return None
+    lines = [ln for ln in r.stderr.strip().splitlines() if "Error" in ln]
+    return lines[0] if lines else "syntax error"
+
+
 def main() -> int:
     c = Collector()
     c.feed(PAGE.read_text(encoding="utf-8"))
@@ -68,7 +95,13 @@ def main() -> int:
             if not (ROOT / parts.path).exists():
                 problems.append(f"line {line}: <{tag}> points at {parts.path}, which does not exist")
 
-    print(f"{len(c.ids)} ids, {len(c.refs)} references ({external} external, not checked here)")
+    scripts = sorted((ROOT / "js").glob("*.js"))
+    for script in scripts:
+        err = syntax_error(script)
+        if err:
+            problems.append(f"js/{script.name}: does not parse ({err})")
+
+    print(f"{len(c.ids)} ids, {len(c.refs)} references ({external} external, not checked here), {len(scripts)} script(s)")
     for p in problems:
         print("PROBLEM:", p)
     print("static checks:", "FAILED" if problems else "passed")
