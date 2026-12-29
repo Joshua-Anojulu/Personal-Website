@@ -43,6 +43,7 @@ page.
 |-- js/
 |   `-- site.js     reads the outline, draws the island, follows the reader (optional)
 |-- img/            a still of the island at 80 iterations, for browsers that cannot draw it
+|-- papers/         public copies of accepted papers, each with a note on its first page
 `-- DESIGN.md       the design contract
 ```
 
