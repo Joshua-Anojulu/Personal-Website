@@ -25,6 +25,14 @@ outline as you begin to scroll, and gains an iteration for every entry you read.
 record it also moves in on one stretch of coast, and the page ends on a spiral about 1,200 times
 closer than the whole island.
 
+![The site scrolled from top to bottom. It opens on the finished island. As the first screen
+leaves, the coast falls back to one smooth outline, and from there it grows a new fringe of
+detail with every entry that goes by, until the whole coast is lace. Through the last section
+the chart moves in on one bay, and the page ends inside a spiral of coastline.](docs/reading.gif)
+
+Watch the coast rather than the text. The chart stands at twenty-two iterations when the
+projects end and at eighty when the record does, because that is how many entries have gone by.
+
 That is the point my research keeps returning to: what a result says depends on how finely you
 measure it.
 
@@ -81,15 +89,17 @@ what is served: push to `main` and the live site changes.
 ## Tests
 
 ```bash
-node --test        # Node 22, no dependencies, under a second
+node --test        # Node 22, no dependencies, a second or two
 ```
 
-The tests read the markup, the stylesheet and the script. They check that every link inside the
-page finds its heading, that every file the page asks for is in the repository, that every paper
-linked in the record is really there, that the outline the chart counts is complete (each project
-has its block in the record, in the same order), that the printed iteration counts and land areas
-are what the code measures, and that every palette sets every colour the shader reads. GitHub
-runs them on every push to `main` and on every pull request.
+The tests read the markup, the stylesheet, the script and this README. They check that every
+link inside the page finds its heading, that every file the page asks for is in the repository,
+that every paper linked in the record is really there, that the outline the chart counts is
+complete (each project has its block in the record, in the same order), that the printed
+iteration counts and land areas are what the code measures, that the rectangle the island is
+fitted into still holds the island, that every palette sets every colour the shader reads, and
+that the figures quoted up at the top of this file are the ones the code produces. GitHub runs
+them on every push to `main` and on every pull request.
 
 They never open a browser, so they cannot tell you that the chart draws. I check that myself, by
 loading the page.
@@ -98,12 +108,13 @@ loading the page.
 
 - Without WebGL the chart does not draw. The page becomes a plain document, and a wide screen
   gets the still from `img/` instead. A narrow screen gets the text alone.
-- The fonts come from Google Fonts. If that request is blocked the page falls back to Georgia
+- The fonts come from Google Fonts. If those requests are blocked the page falls back to Georgia
   and Arial Narrow and still reads.
-- Close in, every pixel of the chart costs hundreds of repetitions. The script draws at half
-  resolution while the page is moving and the fair copy once it stops. I have not measured the
-  frame rate on a low-end phone.
-- There is no analytics and nothing to sign up for. The only request the page makes off its own
-  domain is the one for those fonts.
+- Close in, every pixel of the chart costs hundreds of repetitions. Once the chart has moved in,
+  or past a hundred iterations, the script draws at half resolution while the page is moving and
+  the fair copy once it stops. I have not measured the frame rate on a low-end phone.
+- There is no analytics and nothing to sign up for. The only requests the page makes off its own
+  domain are the two for those fonts: the stylesheet from `fonts.googleapis.com` and the font
+  files from `fonts.gstatic.com`.
 
 The page was built with an AI coding agent.

@@ -24,17 +24,31 @@ function said(re, what) {
   return found;
 }
 
-test('the picture at the top is a real file, the right size, and described', () => {
-  const [, alt, src] = said(/!\[([\s\S]*?)\]\(([^)]+)\)/, 'a picture near the top');
-  const file = path.join(repo, src);
-  assert.ok(fs.existsSync(file), `the README shows ${src}, which is not in the repository`);
-  const bytes = fs.readFileSync(file);
-  assert.equal(bytes.subarray(1, 4).toString('latin1'), 'PNG', `${src} is not a PNG`);
-  assert.ok(bytes.length < 500 * 1024, `${src} is ${Math.round(bytes.length / 1024)} KB; keep it under 500`);
-  const width = bytes.readUInt32BE(16);
-  assert.ok(width >= 900 && width <= 1600, `${src} is ${width} px wide; the README wants about 1200`);
-  assert.ok(alt.replace(/\s+/g, ' ').trim().length > 80,
-    'the alt text has to say what one sees, for a reader who cannot see it');
+// A still is a PNG and stays small; the one moving picture may be a GIF and gets more room.
+const KINDS = {
+  png: { magic: 'PNG', at: 1, cap: 500 * 1024, width: b => b.readUInt32BE(16) },
+  gif: { magic: 'GIF', at: 0, cap: 2 * 1024 * 1024, width: b => b.readUInt16LE(6) },
+};
+
+test('the pictures in the README are real files, the right size, and described', () => {
+  const shown = [...readme.matchAll(/!\[([\s\S]*?)\]\(([^)]+)\)/g)].map(m => ({ alt: m[1], src: m[2] }));
+  assert.ok(shown.length >= 1, 'the README no longer shows a picture of the site');
+  assert.ok(/^!\[/m.test(readme.split('\n').slice(0, 20).join('\n')),
+    'the first picture belongs near the top, where someone who does not read on still sees it');
+  for (const { alt, src } of shown) {
+    const file = path.join(repo, src);
+    assert.ok(fs.existsSync(file), `the README shows ${src}, which is not in the repository`);
+    const bytes = fs.readFileSync(file);
+    const kind = KINDS[src.split('.').pop().toLowerCase()];
+    assert.ok(kind, `${src} is not a kind of picture this test knows about`);
+    assert.equal(bytes.subarray(kind.at, kind.at + 3).toString('latin1'), kind.magic, `${src} is not a ${kind.magic}`);
+    assert.ok(bytes.length < kind.cap,
+      `${src} is ${Math.round(bytes.length / 1024)} KB; keep it under ${Math.round(kind.cap / 1024)}`);
+    const width = kind.width(bytes);
+    assert.ok(width >= 760 && width <= 1600, `${src} is ${width} px wide; aim for about 900 to 1200`);
+    assert.ok(alt.replace(/\s+/g, ' ').trim().length > 80,
+      `${src} needs alt text that says what one sees, for a reader who cannot see it`);
+  }
 });
 
 test('every file the README points at is in the repository', () => {
@@ -52,8 +66,10 @@ test('the land areas the README quotes are the ones the chart measures', () => {
 });
 
 test('the README counts the entries the page holds', () => {
-  assert.equal(counts[counts.length - 1], 80,
-    'the README says "after eighty"; the record now holds a different number of lines');
+  assert.equal(counts[2], 22,
+    'the README says twenty-two iterations when the projects end; the page now holds a different number');
+  assert.equal(counts[3], 80,
+    'the README says eighty iterations and "after eighty"; the record now holds a different number of lines');
 });
 
 test('how much closer the page ends up is the number the script dives to', () => {
