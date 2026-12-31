@@ -78,6 +78,10 @@ by itself. Afterwards, open the page, read the new numbers from the survey log i
 and copy them into the `data-m` spans in `index.html` so that readers without JavaScript see
 the same figures.
 
+`node --test` holds this part of the contract: it fails if a project has no block in the record,
+if the two disagree about `data-status`, or if the numbers in `index.html` are not the ones the
+script measures.
+
 ## Palette
 
 A nautical chart by day, and the dimmed palette a bridge display uses at night. The shader
