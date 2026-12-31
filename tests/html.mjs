@@ -34,10 +34,13 @@ export function parse(html) {
   const stack = [root];
   const errors = [];
   TAG.lastIndex = 0;
-  let m;
+  let m, after = 0;
   while ((m = TAG.exec(text))) {
     const [whole, closing, rawName, attrText, selfClosed] = m;
     const name = rawName.toLowerCase();
+    const between = text.slice(after, m.index);
+    if (between.trim()) stack[stack.length - 1].children.push({ name: '#text', attrs: {}, children: [], parent: stack[stack.length - 1], text: between });
+    after = m.index + whole.length;
     if (closing) {
       const top = stack[stack.length - 1];
       if (top === root) errors.push(`line ${lineOf(text, m.index)}: </${name}> closes nothing`);
@@ -53,7 +56,7 @@ export function parse(html) {
     if (RAW.has(name)) {
       const end = text.toLowerCase().indexOf(`</${name}>`, TAG.lastIndex);
       if (end < 0) { errors.push(`line ${el.line}: <${name}> is never closed`); break; }
-      TAG.lastIndex = end + name.length + 3;
+      TAG.lastIndex = after = end + name.length + 3;
       continue;
     }
     stack.push(el);
@@ -78,6 +81,15 @@ export function byTag(node, name) {
 
 export function withAttr(node, name, value) {
   return all(node, el => name in el.attrs && (value === undefined || el.attrs[name] === value));
+}
+
+// The words of an element, with the few entities this page uses turned back into characters.
+export function textOf(node) {
+  const raw = node.name === '#text' ? node.text : node.children.map(textOf).join('');
+  return raw
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/\s+/g, ' ');
 }
 
 export function inside(ancestor, el) {

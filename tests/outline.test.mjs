@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { parse, withAttr, byTag } from './html.mjs';
+import { parse, withAttr, byTag, all, textOf } from './html.mjs';
 
 const repo = path.join(import.meta.dirname, '..');
 const { root } = parse(fs.readFileSync(path.join(repo, 'index.html'), 'utf8'));
@@ -59,4 +59,40 @@ test('work that is not finished is marked as such in both places', () => {
 test('every id the chart hands out is unique', () => {
   const ids = projects.map(el => el.attrs['data-node']);
   assert.equal(new Set(ids).size, ids.length);
+});
+
+// DESIGN.md: every pass has to be true on its own. A reader who stops after the short version
+// should not be told a number that the record does not back up.
+const WORDS = {
+  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17,
+  eighteen: 18, nineteen: 19, twenty: 20,
+};
+
+function counted(el) {
+  const word = textOf(el).toLowerCase().match(/\b([a-z]+)\b/g).find(w => w in WORDS);
+  assert.ok(word, `no number word in "${textOf(el).trim()}"`);
+  return WORDS[word];
+}
+
+test('the page lists as many papers as it says it has', () => {
+  const summary = byTag(projects.find(p => p.attrs['data-node'] === 'r0'), 'p')[0];
+  const listed = all(root, el => (el.attrs.class || '') === 'pub-set')
+    .reduce((n, set) => n + byTag(set, 'li').length, 0);
+  assert.equal(counted(summary), listed,
+    `"${textOf(summary).trim()}" above, ${listed} papers listed in the record`);
+});
+
+test('the page lists as many honours as it says it has', () => {
+  const summary = all(projects.find(p => p.attrs['data-node'] === 't7'), el => (el.attrs.class || '') === 'what')[0];
+  const listed = byTag(blocks.find(b => b.attrs['data-of'] === 't7'), 'li').length;
+  assert.equal(counted(summary), listed,
+    `"${textOf(summary).trim()}" above, ${listed} honours listed in the record`);
+});
+
+test('the page lists as many open-source tools as it says it has', () => {
+  const summary = all(projects.find(p => p.attrs['data-node'] === 's6'), el => (el.attrs.class || '') === 'where')[0];
+  const listed = byTag(blocks.find(b => b.attrs['data-of'] === 's6'), 'li').length;
+  assert.equal(counted(summary), listed,
+    `"${textOf(summary).trim()}" above, ${listed} tools listed in the record`);
 });
