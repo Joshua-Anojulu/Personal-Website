@@ -9,7 +9,8 @@ Live at **[joshua-anojulu.github.io/Personal-Website](https://joshua-anojulu.git
 face over one line: I build software people use, and I test whether machine-learning results
 deserve the trust people give them. On the right, an island in the pale buff and blue of a
 nautical chart, its coast fringed with fine detail and ringed by earlier coastlines left in as
-depth contours. The island is the Mandelbrot set after 80 iterations.](docs/site.png)
+depth contours. The island is the Mandelbrot set after 80 iterations. Under the text, links into
+the page and two buttons, Email me and Check out my GitHub.](docs/site.png)
 
 The whole site is one HTML file, one stylesheet and one script: 84 KB together, no framework and
 no build step. The island is not a picture. The browser works it out while you read, and the land
