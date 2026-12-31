@@ -3,11 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { parse, all, byTag, walk, withAttr } from './html.mjs';
-
-const repo = path.join(import.meta.dirname, '..');
-const html = fs.readFileSync(path.join(repo, 'index.html'), 'utf8');
-const { root, errors } = parse(html);
+import { all, byTag, walk, withAttr } from './html.mjs';
+import { repo, root, errors } from './page.mjs';
 
 test('every tag in index.html closes, and closes in order', () => {
   assert.deepEqual(errors, []);

@@ -6,43 +6,21 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import { parse, withAttr, byTag } from './html.mjs';
+import { withAttr } from './html.mjs';
+import { source as script, take, constant } from './script.mjs';
+import { repo, html as page, root, counts } from './page.mjs';
 
-const repo = path.join(import.meta.dirname, '..');
-const script = fs.readFileSync(path.join(repo, 'js', 'site.js'), 'utf8');
 const styles = fs.readFileSync(path.join(repo, 'css', 'styles.css'), 'utf8');
-const { root } = parse(fs.readFileSync(path.join(repo, 'index.html'), 'utf8'));
 
-// The text of a function in js/site.js, from its name to the brace that closes it.
-function fn(name) {
-  const at = script.indexOf(`function ${name}(`);
-  assert.ok(at >= 0, `js/site.js no longer has a function called ${name}`);
-  let depth = 0;
-  for (let i = script.indexOf('{', at); i < script.length; i++) {
-    if (script[i] === '{') depth++;
-    else if (script[i] === '}' && --depth === 0) return script.slice(at, i + 1);
-  }
-  throw new Error(`${name} does not close`);
-}
-
-const site = new Function('LN2', `${fn('level')}\n${fn('landArea')}\nreturn { level: level, landArea: landArea };`)(Math.LN2);
+const site = take('level', 'landArea');
 
 // What a reader without JavaScript sees in a <span data-m="…">, from every place it appears.
-const page = fs.readFileSync(path.join(repo, 'index.html'), 'utf8');
 function text(key) {
   assert.ok(withAttr(root, 'data-m', key).length > 0, `index.html has no span for data-m="${key}"`);
   const found = [...page.matchAll(new RegExp(`data-m="${key}"[^>]*>([^<]*)<`, 'g'))].map(m => m[1].trim());
   assert.equal(new Set(found).size, 1, `the spans for ${key} print different numbers: ${found.join(', ')}`);
   return found[0];
 }
-
-const counts = [
-  withAttr(withAttr(root, 'data-pass', '0')[0], 'data-node').length,
-  withAttr(withAttr(root, 'data-pass', '1')[0], 'data-node').length,
-  withAttr(withAttr(root, 'data-pass', '2')[0], 'data-node').length,
-  withAttr(withAttr(root, 'data-pass', '3')[0], 'data-of')
-    .reduce((n, block) => n + byTag(block, 'li').length, 0),
-];
 
 test('the iteration counts printed in the page are the number of entries in it', () => {
   counts.forEach((n, i) => {
@@ -68,9 +46,7 @@ test('the land keeps shrinking, and settles near the known area of the set', () 
 });
 
 test('how much closer the chart gets is the same number in the page and in the script', () => {
-  const near = /var NEAR = (\d+)/.exec(script);
-  assert.ok(near, 'js/site.js no longer sets NEAR');
-  assert.equal(text('near'), near[1]);
+  assert.equal(text('near'), String(constant('NEAR')));
 });
 
 // The text between the braces that follow a marker in the stylesheet.

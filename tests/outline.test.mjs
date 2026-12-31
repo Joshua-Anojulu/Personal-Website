@@ -4,13 +4,9 @@
 // between the two, fails here.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import { parse, withAttr, byTag, all, textOf } from './html.mjs';
+import { withAttr, byTag, all, textOf } from './html.mjs';
+import { root, pass } from './page.mjs';
 
-const repo = path.join(import.meta.dirname, '..');
-const { root } = parse(fs.readFileSync(path.join(repo, 'index.html'), 'utf8'));
-const pass = n => withAttr(root, 'data-pass', String(n))[0];
 const sentences = withAttr(pass(1), 'data-node');
 const projects = withAttr(pass(2), 'data-node');
 const blocks = withAttr(pass(3), 'data-of');
