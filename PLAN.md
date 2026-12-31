@@ -15,9 +15,11 @@ review_provenance:
 >
 > 1. **instrument rack** (this plan) - never built
 > 2. **matchday team sheet** - built, then abandoned
-> 3. **printer's proofing table** - what actually ships today
+> 3. **printer's proofing table** - what shipped when this note was written
 >
-> The live design contract is **`DESIGN.md`**. Read that instead.
+> The site was redesigned three more times after that, and since December 2026 it has been a
+> nautical chart. This list stopped being true in August 2026; the only current description of
+> the site is **`DESIGN.md`**. Read that instead.
 >
 > Act 2 of the grill chain never ran against this plan, so `status` is `aborted`
 > rather than `deadlocked` and nothing here carries a reviewer verdict. It is kept

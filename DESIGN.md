@@ -80,7 +80,9 @@ the same figures.
 
 `node --test` holds this part of the contract: it fails if a project has no block in the record,
 if the two disagree about `data-status`, or if the numbers in `index.html` are not the ones the
-script measures.
+script measures. It also holds the rectangle the island is fitted into, the colours every palette
+has to set, and the figures quoted in `README.md`. It opens no browser, so nothing in it can tell
+you that the chart draws, that the type is right or that a layout holds: look at the page.
 
 ## Palette
 

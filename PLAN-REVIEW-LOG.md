@@ -1,3 +1,8 @@
+> **SUPERSEDED. Nothing here was built.** This is the review log for the instrument-rack plan in
+> `PLAN.md`, which was abandoned, and the site has been redesigned several times since. It is
+> kept only as a record of how that plan was reviewed. The current description of the site is
+> `DESIGN.md`.
+
 # Plan review log — Personal-Website instrument-rack redesign
 
 **Task:** Full redesign of `Joshua-Anojulu/Personal-Website`, replacing the soccer "matchday"
