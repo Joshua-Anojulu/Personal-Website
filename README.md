@@ -89,7 +89,7 @@ what is served: push to `main` and the live site changes.
 ## Tests
 
 ```bash
-node --test        # Node 22, no dependencies, a second or two
+node --test        # Node 22, nothing to install
 ```
 
 The tests read the markup, the stylesheet, the script and this README. They check that every
