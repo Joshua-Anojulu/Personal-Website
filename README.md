@@ -9,12 +9,12 @@ Live at **[joshua-anojulu.github.io/Personal-Website](https://joshua-anojulu.git
 face over one line: I build software people use, and I test whether machine-learning results
 deserve the trust people give them. On the right, an island in the pale buff and blue of a
 nautical chart, its coast fringed with fine detail and ringed by earlier coastlines left in as
-depth contours. The island is the Mandelbrot set after 80 iterations. Under the text, links into
+depth contours. The island is the Mandelbrot set after eighty-seven iterations. Under the text, links into
 the page and two buttons, Email me and Check out my GitHub.](docs/site.png)
 
-The whole site is one HTML file, one stylesheet and one script: 84 KB together, with no framework
+The whole site is one HTML file, one stylesheet and one script: 79 KB together, with no framework
 and nothing to build. The island is not a picture. The browser works it out while you read. The
-land areas the page prints beside it, 12.5 after one iteration and 1.55 after eighty-one, are counted
+land areas the page prints beside it, 12.5 after one iteration and 1.55 after eighty-seven, are counted
 with the same formula, written a second time for that purpose. A test repeats the count, so the
 printed numbers cannot drift away from the formula.
 
@@ -32,9 +32,9 @@ leaves, the coast falls back to one smooth outline, and from there it grows new 
 detail as the entries go by, until the whole coast is lace. Through the record the chart moves
 in on one bay, and the page ends inside a spiral of coastline.](docs/reading.gif)
 
-Watch the coast rather than the text. The chart stands at twenty-two iterations when the
-projects end and at eighty-one when the record does, because there are twenty-two projects and
-eighty-one lines of record.
+Watch the coast rather than the text. The chart stands at twenty-four iterations when the
+projects end and at eighty-seven when the record does, because there are twenty-four projects and
+eighty-seven lines of record.
 
 That is the point my research keeps returning to: what a result says depends on how finely you
 measure it.
@@ -87,28 +87,35 @@ is just closer to what GitHub Pages does.
 
 ## How it is deployed
 
-GitHub Pages serves the `main` branch: push to it and the live site changes. I build nothing, but
-Pages runs Jekyll over the repository on the way, and that also turns `DESIGN.md` and the two
-`PLAN` files into web pages.
+GitHub Pages serves the `main` branch as it is: push to it and the live site changes. There is no
+build step, and the empty file `.nojekyll` keeps Pages from making web pages out of `DESIGN.md` and
+the two `PLAN` files.
 
 ## Tests
 
 ```bash
-node --test        # Node 22, nothing to install
+node --test                                          # Node 22, nothing to install
+
+pip install -r tests/browser/requirements.txt
+python -m pytest tests/browser                       # needs Chrome
 ```
 
-The tests read the markup, the stylesheet, the script and this README. They check that every
+The first ones read the markup, the stylesheet, the script and this README. They check that every
 link inside the page has a target, that every file the page asks for is in the repository, that
 every paper linked in the record is really there, that the outline the chart counts is complete
 (each project has its block in the record, in the same order), that the printed iteration counts
 are the numbers of entries, that the printed land areas are what `landArea()` counts, that the
 rectangle the island is fitted into holds the island (on a grid too coarse for its thin tip), that
-every palette sets every colour the shader reads, and that the 84 KB, the two land areas and the
-1,200 on this page are right. GitHub runs them on every push to `main` and on every pull request.
+every palette sets every colour the shader reads, and that the 79 KB, the two land areas and the
+1,200 on this page are right.
 
-They never open a browser, so they cannot tell you that the chart draws, or that the shader that
-draws it still uses the formula the land areas are counted with. I check the first myself, by
-loading the page.
+The others open the page in Chrome. After three iterations, after twenty-four and after eighty-seven they
+go over the picture in squares of eight by eight pixels. Each square that is all land or all water
+has to have the colour that the formula gives it, worked out a third time in Python. They also
+check what a visitor gets without the chart, that nothing sticks out sideways on a phone with the
+text twice as large, and that the page prints as a document.
+
+GitHub runs both on every push to `main` and on every pull request.
 
 ## What it does not do
 
@@ -120,8 +127,6 @@ loading the page.
   chart has moved in, or past a hundred iterations, the script draws more coarsely while the page
   is moving (half the resolution on a sharp screen, three quarters on a plain one) and the fair
   copy once it stops. I have not measured the frame rate on a low-end phone.
-- Every visit downloads one still of the island, 164 KB, even where the chart draws and the still
-  stays hidden.
 - There is no analytics and nothing to sign up for. The only requests the page makes off its own
   domain are for those fonts: the stylesheet from `fonts.googleapis.com` and the font files from
   `fonts.gstatic.com`.

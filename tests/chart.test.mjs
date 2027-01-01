@@ -1,7 +1,7 @@
-// The chart is the page. Nobody here can look at it, but two things about it can be settled in
+// The chart is the page. tests/browser looks at it. Two things about it can be settled here, in
 // arithmetic: that the escape test is the one it claims to be, and that the rectangle the island
 // is fitted into really holds the island. If the second one slips, a visitor gets a cropped
-// coast or a dot in the middle of the window, and no other test would say a word.
+// coast or a dot in the middle of the window.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { take, constant } from './script.mjs';
@@ -20,13 +20,29 @@ test('a point that stays bounded is land, and one that runs away is not', () => 
   assert.ok(site.level(0.4, 0.3, 200) > 5, 'just outside the coast it takes a while to run away');
 });
 
-test('the coast gains detail: land at a higher count is land at a lower one', () => {
-  for (const [re, im] of [[0.27, 0.0], [-0.1, 0.9], [0.35, 0.35], [-1.78, 0.02]]) {
-    const s = site.level(re, im, 300);
-    for (let i = 1; i < COUNTS.length; i++) {
-      if (s > COUNTS[i]) assert.ok(s > COUNTS[i - 1], `${re}, ${im} is land at ${COUNTS[i]} but not at ${COUNTS[i - 1]}`);
+// The level of a point, worked out another way: follow z until it is astronomically large, and then
+// count the doublings back. The script stops at 256, because the shader has no room for such numbers.
+function slowLevel(re, im, most) {
+  let x = 0, y = 0;
+  for (let i = 1; i <= most; i++) {
+    [x, y] = [x * x - y * y + re, 2 * x * y + im];
+    const size = Math.hypot(x, y);
+    if (size > 1e150) return i - Math.log2(Math.log2(size));
+  }
+  return Infinity;
+}
+
+test('the level of a point is right, all over the chart and between the whole numbers', () => {
+  let compared = 0;
+  for (let re = -2.4; re < 1.4; re += 0.05) {
+    for (let im = -1.6; im < 1.6; im += 0.05) {
+      const want = slowLevel(re, im, 400), got = site.level(re, im, 300);
+      if (want > 290) { assert.ok(got > 250, `${re}, ${im} is land for hundreds of iterations`); continue; }
+      assert.ok(Math.abs(got - want) < 1e-3, `${re}, ${im} runs away after ${want}, the script says ${got}`);
+      compared++;
     }
   }
+  assert.ok(compared > 3000, `${compared} points`);
 });
 
 // Where the land actually lies after n iterations, found on a grid over the upper half.

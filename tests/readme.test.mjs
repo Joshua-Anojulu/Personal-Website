@@ -62,14 +62,15 @@ test('every file the README points at is in the repository', () => {
 test('the land areas the README quotes are the ones the chart measures', () => {
   const first = site.landArea(counts[0]), last = site.landArea(counts[counts.length - 1]);
   assert.equal(said(/([\d.]+)\s+after\s+one\s+iteration/, 'the land area after one iteration')[1], first.toFixed(1));
-  assert.equal(said(/([\d.]+)\s+after\s+eighty-one/, 'the land area after eighty-one iterations')[1], last.toFixed(2));
+  assert.equal(said(/([\d.]+)\s+after\s+eighty-seven/, 'the land area after eighty-seven iterations')[1], last.toFixed(2));
 });
 
 test('the README counts the entries the page holds', () => {
-  assert.equal(counts[2], 22,
-    'the README says twenty-two iterations when the projects end; the page now holds a different number');
-  assert.equal(counts[3], 81,
-    'the README says eighty-one iterations and "after eighty-one"; the record now holds a different number of lines');
+  assert.equal(said(/Mandelbrot\s+set\s+after\s+(\S+)\s+iterations/, 'what the first picture shows')[1], 'eighty-seven');
+  assert.equal(counts[2], 24,
+    'the README says twenty-four iterations when the projects end; the page now holds a different number');
+  assert.equal(counts[3], 87,
+    'the README says eighty-seven iterations and "after eighty-seven"; the record now holds a different number of lines');
 });
 
 test('how much closer the page ends up is the number the script dives to', () => {
@@ -98,7 +99,9 @@ test('the README and the workflow run the same tests on the same Node', () => {
   assert.ok(pinned, '.github/workflows/check.yml no longer pins a Node version');
   assert.equal(quoted, pinned[1]);
   const command = said(/```bash\n(node --test)/, 'the command that runs the tests')[1];
-  assert.ok(workflow.includes(`run: ${command}`), `the workflow does not run \`${command}\``);
+  assert.ok(workflow.includes(`run: ${command}\n`), `the workflow does not run \`${command}\``);
+  const [, wanted, folder] = said(/pip install -r (\S+)\npython -m pytest (\S+)/, 'how to run the tests in Chrome');
+  assert.ok(workflow.includes(`--with-requirements ${wanted} pytest ${folder} `), 'the workflow does not run the tests in Chrome');
 });
 
 test('the live link and the clone link name the same repository', () => {

@@ -30,8 +30,8 @@
         <p class="lede" data-node="root" data-label="Joshua Anojulu">I build software people use, and I test whether machine-learning results deserve the trust people give them.</p>
         <div class="stage" id="stage" aria-hidden="true"></div>
         <div class="hero-note k">
-          <p class="how how-live">The chart behind this page is the Mandelbrot set, drawn here after <span data-m="n3">81</span> iterations. Scroll and it starts over as one smooth outline, then gains an iteration with every entry you read: one line, then three sentences, then every project, then the full record.</p>
-          <p class="how how-still">This page is built around a chart of the Mandelbrot set. In a browser that can draw it, the chart fills the window, starts as one smooth outline and gains an iteration with every entry you read: one line, then three sentences, then every project, then the full record.</p>
+          <p class="how how-live">The chart behind this page is the Mandelbrot set, drawn here after <span data-m="n3">87</span> iterations. Scroll and it starts over as one smooth outline, then gains detail as you read: one line, then three sentences, then every project, then the full record.</p>
+          <p class="how how-still">This page is built around a chart of the Mandelbrot set. In a browser that can draw it, the chart fills the window, starts as one smooth outline and gains detail as you read: one line, then three sentences, then every project, then the full record.</p>
           <p class="jump">Jump to <a href="#projects">the projects</a>, <a href="#publications">the publications</a>, <a href="#record">the full record</a> or <a href="#contact">contact</a>.</p>
           <p class="actions">
             <a class="button button-solid" href="mailto:joshanojulu@gmail.com">Email me</a>
@@ -61,7 +61,7 @@
           <article class="project k" id="r0" data-node="r0" data-in="r" data-label="Accepted papers">
             <h4>Accepted papers</h4>
             <p class="where">Thirteen accepted in 2026</p>
-            <p class="what">Six first-author papers and a seventh accepted as a workshop poster, plus six as co-author. The full list is in <a href="#publications">the record</a>.</p>
+            <p class="what">Seven as first author, three of those as workshop posters, and six as co-author. The full list is in <a href="#publications">the record</a>.</p>
           </article>
           <article class="project k" id="r1" data-node="r1" data-in="r" data-label="AI reliability">
             <h4>When results can be trusted</h4>
@@ -112,6 +112,18 @@
             <p class="what">A college-planning app that matches one profile to 320 scholarships, summer programs and competitions, 317 of them checked against their sources.</p>
             <p class="links"><a href="https://ensurecollege.com/">ensurecollege.com</a> <a href="https://github.com/Joshua-Anojulu/ensure-college">Code</a></p>
           </article>
+          <article class="project k" id="s7" data-node="s7" data-in="s" data-label="Trickproof">
+            <h4>Trickproof</h4>
+            <p class="where">Since December 2026</p>
+            <p class="what">An AI agent that closes loopholes. A search finds the cheap trick that gets the points without doing the job, the agent mends the scoring, and a proof without AI decides whether the mend holds.</p>
+            <p class="links"><a href="https://github.com/Joshua-Anojulu/trickproof">Code and results</a></p>
+          </article>
+          <article class="project k" id="s8" data-node="s8" data-in="s" data-label="Handoff">
+            <h4>Handoff</h4>
+            <p class="where">Prototype, since November 2026</p>
+            <p class="what">Compares a plain-English version of hospital discharge instructions with the original, and shows what got lost, changed or made up. All patients are invented.</p>
+            <p class="links"><a href="https://github.com/Joshua-Anojulu/handoff">Code</a></p>
+          </article>
           <article class="project k" id="s2" data-node="s2" data-in="s" data-label="Mean Eats">
             <h4>Mean Eats</h4>
             <p class="where">Co-founder leading product, design, launch and growth, since November 2025</p>
@@ -136,8 +148,8 @@
           </article>
           <article class="project k" id="s6" data-node="s6" data-in="s" data-label="Tools">
             <h4>Tools</h4>
-            <p class="where">Four small tools on GitHub</p>
-            <p class="what">Tools I wrote for my own work: two for AI coding agents, one for dictation and one for SAT practice.</p>
+            <p class="where">Four small ones</p>
+            <p class="what">Tools for my own work: two for AI coding agents, one of them a fork, one for dictation and one for SAT practice.</p>
           </article>
         </section>
         <section class="group" aria-labelledby="t-projects">
@@ -290,6 +302,22 @@
               <li>FastAPI, Postgres, Three.js and Vercel, with more than 400 automated tests. More than 1,000 visits from 30+ countries.</li>
             </ul>
           </div>
+          <div class="entry k" id="rec-s7" data-of="s7">
+            <h4>Trickproof</h4>
+            <ul class="lines">
+              <li>Found holes in 4 of 6 public driving tests and in 27 of 50 public robot-arm tasks that programs are trained on.</li>
+              <li>The agent mended all 4 driving tests, for 1.4 cents each on average, and 24 of 24 games that a program had broken at random and in secret.</li>
+              <li>No model has a say in the verdict: each mend is run without AI, in a room without network, on cases that neither the search nor the agent has seen.</li>
+            </ul>
+          </div>
+          <div class="entry k" id="rec-s8" data-of="s8">
+            <h4>Handoff</h4>
+            <ul class="lines">
+              <li>Goes by rules and not by a model, because a model that grades another one brings its own blind spots.</li>
+              <li>Tested on 1,140 slips planted in fifteen invented notes. The README says what it misses and where it complains for nothing.</li>
+              <li>Runs in the browser, so no note leaves the computer. No clinician has looked at it yet.</li>
+            </ul>
+          </div>
           <div class="entry k" id="rec-s2" data-of="s2">
             <h4>Mean Eats</h4>
             <ul class="lines">
@@ -326,10 +354,10 @@
           <div class="entry k" id="rec-s6" data-of="s6">
             <h4>Tools</h4>
             <ul class="lines">
-              <li><a href="https://github.com/Joshua-Anojulu/plan-hardening">plan-hardening</a>: my fork of Claudex Loop (the original has more than 3,700 GitHub stars), which has a second AI model attack a coding plan before any code is written. The fork adds fallback reviewers for when Codex runs out of credits, and checks that catch a reviewer that writes files in read-only mode or approves without a real review. 55 automated tests.</li>
-              <li><a href="https://github.com/Joshua-Anojulu/ccspike">ccspike</a>: finds the requests that used up a Claude Code usage window.</li>
-              <li>localflow: private dictation for Windows that transcribes on your own GPU.</li>
-              <li>question-bank-overlay: a Chrome extension for tracking progress in the SAT question bank.</li>
+              <li><a href="https://github.com/Joshua-Anojulu/plan-hardening">plan-hardening</a>: my fork of Claudex Loop (the original has more than 3,700 GitHub stars), which has a second AI model attack a coding plan before any code is written. The fork adds fallback reviewers for when Codex runs out of credits, and checks that catch a reviewer that writes files in read-only mode or approves without a real review. Its tests run on Linux and on Windows at every push.</li>
+              <li><a href="https://github.com/Joshua-Anojulu/ccspike">ccspike</a>: finds the Claude Code tab, and the request in it, that a jump in usage came from.</li>
+              <li>Private dictation for Windows that transcribes on your own GPU.</li>
+              <li>A Chrome extension for tracking progress in the SAT question bank.</li>
             </ul>
           </div>
         </section>
@@ -415,12 +443,12 @@
       <div class="notes">
         <div class="note k">
           <h3>How I work with AI</h3>
-          <p>I write software and analysis code with AI coding agents: Claude Code, OpenAI Codex, Cursor and GitHub Copilot. In my research, every reported number is generated by a script, and AI assistance is disclosed. In my repositories, the agents' co-author lines are in the commit history. I run cross-model plan-and-review loops, in which one model plans or builds and a second reviews adversarially.</p>
+          <p>I write software and analysis code with AI coding agents: Claude Code, OpenAI Codex, Cursor and GitHub Copilot. In my research, every reported number is generated by a script, and AI assistance is disclosed. Claude also drafted the text of the papers stored on this site, or helped to prepare it, and each of them says so. I run cross-model plan-and-review loops, in which one model plans or builds and a second reviews adversarially.</p>
         </div>
         <div class="note k">
           <h3>How the chart works</h3>
           <p>The chart behind this page is the Mandelbrot set, drawn as an island. For each point c, start at zero and repeat z &rarr; z&sup2; + c. Each repeat is one iteration. If z never runs away, the point is land. One iteration can tell very little, so the island starts as a smooth egg.</p>
-          <p>The page opens on the island after <span data-m="n3">81</span> iterations. Scroll and it starts over, then gains one iteration for every entry you read. Every earlier coast stays on the chart as a depth contour. The green fringe is land the next iteration will take away, the faint lines inside it are the coasts after that, and the darker ground is what survives every iteration the chart has tried: the set itself.</p>
+          <p>The page opens on the island after <span data-m="n3">87</span> iterations. Scroll and it starts over, and by the end of each part it has had as many iterations as that part has entries. Earlier coasts stay on the chart as depth contours, as far as there is room between them. The green fringe is land the next iteration will take away, the faint lines inside it are the coasts after that, and the darker ground is what survives every iteration the chart has tried: the set itself.</p>
           <table class="log">
             <caption>Survey log</caption>
             <thead>
@@ -429,8 +457,8 @@
             <tbody>
               <tr data-row="0"><th scope="row"><a href="#one-line">One line</a></th><td><span data-m="n0">1</span></td><td><span data-m="area0">12.5</span></td></tr>
               <tr data-row="1"><th scope="row"><a href="#three-sentences">About me</a></th><td><span data-m="n1">3</span></td><td><span data-m="area1">4.15</span></td></tr>
-              <tr data-row="2"><th scope="row"><a href="#projects">Projects</a></th><td><span data-m="n2">22</span></td><td><span data-m="area2">1.71</span></td></tr>
-              <tr data-row="3"><th scope="row"><a href="#record">The record</a></th><td><span data-m="n3">81</span></td><td><span data-m="area3">1.55</span></td></tr>
+              <tr data-row="2"><th scope="row"><a href="#projects">Projects</a></th><td><span data-m="n2">24</span></td><td><span data-m="area2">1.69</span></td></tr>
+              <tr data-row="3"><th scope="row"><a href="#record">The record</a></th><td><span data-m="n3">87</span></td><td><span data-m="area3">1.55</span></td></tr>
             </tbody>
           </table>
           <p>The land settles toward an area of about 1.51, but the coast never settles. Its boundary is so intricate that it has dimension 2, so no ruler is fine enough to measure its length.</p>
@@ -458,13 +486,13 @@
     <figure>
       <picture>
         <source srcset="img/island-night.png" media="(prefers-color-scheme: dark)">
-        <img src="img/island-day.png" width="640" height="720" alt="The Mandelbrot set drawn as an island on a nautical chart after 80 iterations, with every earlier coast left as a depth contour.">
+        <img src="img/island-day.png" loading="lazy" width="640" height="720" alt="The Mandelbrot set drawn as an island on a nautical chart after 80 iterations, with earlier coasts left as depth contours.">
       </picture>
-      <figcaption>The island after 80 iterations. In a browser that can draw it live, it gains an iteration with every entry you read.</figcaption>
+      <figcaption>The island after 80 iterations. In a browser that can draw it live, it gains detail as you read.</figcaption>
     </figure>
   </aside>
 </div>
 
-<script src="js/site.js"></script>
+<script src="js/site.js" onerror="document.documentElement.classList.add('no-gl')"></script>
 </body>
 </html>

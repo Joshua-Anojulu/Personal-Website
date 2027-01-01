@@ -3,17 +3,16 @@
 // The chart is the Mandelbrot set, drawn as an island. For each point c, start at zero and
 // repeat z -> z*z + c. A point whose z never runs away is land. One repetition can tell very
 // little, so the island starts as a smooth egg, and its coast gains detail with every
-// repetition after that. Every earlier coast stays on the chart as a depth contour.
+// repetition after that. Earlier coasts stay on the chart as depth contours, where there is room
+// between them for a line.
 //
 // The page opens on the finished island. Scrolling winds it back to one iteration, and from
-// there it gains one iteration for every entry the reader reads: by the end of each section it
-// has had as many iterations as the page has had entries.
+// there it gains detail as the reader reads: by the end of each section it has had as many
+// iterations as that section has entries.
 //
 // New iterations only change the coast at a finer scale than the last ones did. So through the
 // record the chart also moves in on one stretch of coast, and after the record it keeps going
 // to a spiral more than a thousand times closer than the whole island.
-//
-// One button plays the whole page as a short preview: the island grows, then the chart moves in.
 //
 // The page is complete without this file; the script only draws the chart.
 (function () {
@@ -21,7 +20,7 @@
 
   var doc = document, root = doc.documentElement;
   var canvas = doc.getElementById('sea');
-  if (!canvas || !window.requestAnimationFrame || !window.matchMedia) return;
+  if (!canvas || !window.requestAnimationFrame || !window.matchMedia) { root.classList.add('no-gl'); return; }
 
   var DEPTH = 3;                               // sections after the first line
   var CORE = 160;                              // iterations tried before ground counts as the set itself
@@ -30,7 +29,6 @@
   var DEEP = 1200;                             // and at the very end of the page
   var LAST = 260;                              // iterations at the very end of the page
   var INTRO = 4200;                            // milliseconds the island takes to grow when the page opens
-  var GROW = 4000, DIVE = 6500, HOLD = 1500;   // the preview: the island grows, the chart moves in, the last frame stays
   var LN2 = Math.LN2;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var wide = window.matchMedia('(min-width: 62rem)');
@@ -50,27 +48,17 @@
 
   /* ---------- 1. read the outline from the page ---------- */
 
-  function makeNode(id, el, label) { return { id: id, el: el, label: label || '', kids: [], up: null }; }
-
+  // The entries of each section. One that names a parent the page doesn't have is left out.
   function readOutline() {
     var first = doc.querySelector('[data-pass="0"] [data-node]');
     if (!first) return null;
-    var byId = {}, levels = [[], [], [], []];
-    var rootNode = makeNode('root', first, '');
-    levels[0].push(rootNode);
-    function add(parent, node, depth) { node.up = parent; parent.kids.push(node); byId[node.id] = node; levels[depth].push(node); }
+    var known = {}, levels = [[{ el: first }], [], [], []];
+    function add(el, depth) { known[el.getAttribute('data-node')] = true; levels[depth].push({ el: el }); }
 
-    each('[data-pass="1"] [data-node]', function (el) {
-      add(rootNode, makeNode(el.getAttribute('data-node'), el, el.getAttribute('data-label')), 1);
-    });
-    each('[data-pass="2"] [data-node]', function (el) {
-      var parent = byId[el.getAttribute('data-in')];
-      if (parent) add(parent, makeNode(el.getAttribute('data-node'), el, el.getAttribute('data-label')), 2);
-    });
+    each('[data-pass="1"] [data-node]', function (el) { add(el, 1); });
+    each('[data-pass="2"] [data-node]', function (el) { if (known[el.getAttribute('data-in')]) add(el, 2); });
     each('[data-pass="3"] [data-of]', function (group) {
-      var parent = byId[group.getAttribute('data-of')];
-      if (!parent) return;
-      each('li', function (li, i) { add(parent, makeNode(parent.id + '.' + i, li, ''), 3); }, group);
+      if (known[group.getAttribute('data-of')]) each('li', function (li) { levels[3].push({ el: li }); }, group);
     });
     return levels;
   }
@@ -115,13 +103,9 @@
   var FRAG = [
     'precision highp float;',
     'uniform vec2 uOrigin, uCenter;',
-    'uniform vec4 uMask;',
     'uniform float uUpp, uN, uCap, uDpr;',
     'uniform vec3 uPaper, uShallows, uLand, uLow, uTidal, uInk, uGhost;',
     'void main() {',
-    // during the preview the chart stops short of the name: nothing on one side of a line, everything on the other
-    '  float keep = smoothstep(uMask.z, uMask.w, dot(gl_FragCoord.xy, uMask.xy));',
-    '  if (keep <= 0.0) { gl_FragColor = vec4(uPaper, 1.0); return; }',
     '  vec2 p = (gl_FragCoord.xy - uOrigin) * uUpp;',
     '  vec2 c = vec2(uCenter.x - p.y, uCenter.y + p.x);',            // the real axis runs up the screen
     '  float s = 1.0e4, w = 1.0e-6, core = 1.0;',
@@ -167,7 +151,7 @@
     '  float reached = 1.0 - smoothstep(uN, uN + 1.0, s);',
     '  float lace = (1.0 - smoothstep(0.3 * uDpr, 0.85 * uDpr, px)) * (1.0 - core) * reached;',
     '  col = mix(col, uInk, max(coast, lace * 0.94));',
-    '  gl_FragColor = vec4(mix(uPaper, col, keep), 1.0);',
+    '  gl_FragColor = vec4(col, 1.0);',
     '}'
   ].join('\n');
 
@@ -194,7 +178,7 @@
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       var at = gl.getAttribLocation(prog, 'p');
       gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-      ['uOrigin', 'uCenter', 'uMask', 'uUpp', 'uN', 'uCap', 'uDpr', 'uPaper', 'uShallows', 'uLand', 'uLow', 'uTidal', 'uInk', 'uGhost']
+      ['uOrigin', 'uCenter', 'uUpp', 'uN', 'uCap', 'uDpr', 'uPaper', 'uShallows', 'uLand', 'uLow', 'uTidal', 'uInk', 'uGhost']
         .forEach(function (name) { loc[name] = gl.getUniformLocation(prog, name); });
       return true;
     }
@@ -205,28 +189,13 @@
 
     return {
       // v: { w, h (css px of the canvas), cx, cy (css px of the chart centre), upp (plane units per css px),
-      //      re, im, n, cap, res (pixels per css px),
-      //      mask: null, or { axis: 'x' | 'y', from, to } in css px: nothing is drawn before `from`
-      //            (left of it, or above it), everything after `to` }
+      //      re, im, n, cap, res (pixels per css px) }
       draw: function (v) {
         if (lost) return;
         var res = v.res;
         var W = Math.max(1, Math.round(v.w * res)), H = Math.max(1, Math.round(v.h * res));
         if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-        var paper = colours.paper, m = v.mask;
         gl.viewport(0, 0, W, H);
-        gl.disable(gl.SCISSOR_TEST);
-        if (m && m.axis === 'x' && m.from > 0) {   // no work is spent on the part that stays clear
-          var from = Math.min(W, Math.floor(m.from * res));
-          gl.clearColor(paper[0], paper[1], paper[2], 1);
-          gl.clear(gl.COLOR_BUFFER_BIT);
-          if (from >= W) return;
-          gl.enable(gl.SCISSOR_TEST);
-          gl.scissor(from, 0, W - from, H);
-        }
-        if (!m) gl.uniform4f(loc.uMask, 1, 0, -2, -1);
-        else if (m.axis === 'x') gl.uniform4f(loc.uMask, 1, 0, m.from * res, m.to * res);
-        else gl.uniform4f(loc.uMask, 0, -1, -(v.h - m.from) * res, -(v.h - m.to) * res);
         gl.uniform2f(loc.uOrigin, v.cx * res, (v.h - v.cy) * res);
         gl.uniform2f(loc.uCenter, v.re, v.im);
         gl.uniform1f(loc.uUpp, v.upp / res);
@@ -259,7 +228,7 @@
   var levels, counts = [], passEls = [], tops = [], endTop = Infinity, pageEnd = 0;
   var plates = [], stage = null, isWide = false;
   var ENTRY = ['[data-node]', '[data-node]', '[data-node]', '[data-of] li'];
-  var stageEl = doc.getElementById('stage'), readout = doc.getElementById('readout');
+  var stageEl = doc.getElementById('stage');
 
   // The first entry under a heading also answers for the heading above it.
   function claim(el, passEl, n) {
@@ -295,19 +264,20 @@
   function readLine() { return window.innerHeight * (isWide ? 0.34 : 0.4); }
 
   function hereAt(y) {
-    if (y >= endTop) return { pass: DEPTH, node: null, done: true, index: 0, within: 0 };
+    if (y >= endTop) return { pass: DEPTH, done: true, index: 0, within: 0 };
     var pass = 0, n;
     for (n = 1; n <= DEPTH; n++) if (y >= tops[n]) pass = n;
     var nodes = levels[pass], pick = 0;
     for (var i = 0; i < nodes.length; i++) { if (nodes.tops[i] <= y + 6) pick = i; }
     var from = nodes.tops[pick], to = pick + 1 < nodes.length ? nodes.tops[pick + 1] : (pass < DEPTH ? tops[pass + 1] : endTop);
-    return { pass: pass, node: nodes[pick], done: false, index: pick, within: to > from ? clamp((y - from) / (to - from)) : 0 };
+    return { pass: pass, done: false, index: pick, within: to > from ? clamp((y - from) / (to - from)) : 0 };
   }
 
   // Iterations at this point of the page. The first screen shows the finished island and winds back
-  // to one iteration as it scrolls away. After that: one iteration per entry read. Through the record
-  // the chart also moves in on the coast, and after the record it keeps going on its own. Readers who
-  // ask for less motion get the whole island throughout, one whole iteration at a time.
+  // to one iteration as it scrolls away. After that, each section takes it from the number of entries
+  // in the section before to the number in its own, in step with the reading. Through the record the
+  // chart also moves in on the coast, and after the record it keeps going on its own. Readers who ask
+  // for less motion get the whole island throughout, and it changes only from one entry to the next.
   function iterationsAt(here, y, open) {
     var still = reduce.matches, all = counts[DEPTH];
     if (here.done) {
@@ -342,10 +312,9 @@
 
   /* ---------- 4. where the island sits ---------- */
 
-  var state = { n: -1, zoom: 1, pass: -1, node: undefined, done: false, open: -1, clear: 0 };
+  var state = { n: -1, zoom: 1, pass: -1, done: false, open: -1, clear: 0 };
   var moving = false, rest = 0;
-  var intro = null;                                   // the island growing when the page opens
-  var film = null, filming = false, frozen = false;   // the preview, while it plays
+  var intro = null;   // the island growing when the page opens
 
   // Wide: the island keeps to the right of the text, large beside the name at the top of the page.
   // Narrow: it opens in the space under the first line, rides up with the page to the middle of the
@@ -359,7 +328,7 @@
       var lede = doc.querySelector('.lede'), ledeRight = lede ? lede.getBoundingClientRect().right : edge;
       rect = blend(side, { x0: Math.min(side.x0, ledeRight + 8), x1: W - 18, y0: H * 0.045, y1: H * 0.955 }, open);
     } else {
-      rect = { x0: 8, x1: W - 8, y0: 14, y1: H - (readout ? readout.offsetHeight : 0) - 12 };
+      rect = { x0: 8, x1: W - 8, y0: 14, y1: H - 12 };
       if (stage) {
         var box = { x0: stage.left + 2, x1: stage.right - 2, y0: stage.top - sy, y1: stage.bottom - sy };
         var sized = blend(rect, box, open);
@@ -384,19 +353,6 @@
     };
   }
 
-  // The name and the first line have no patch of their own. The only time the chart could run
-  // under them is when the preview moves in while they are on screen, so it stops short of them then.
-  function maskFor(sy, zoom) {
-    if (!film || zoom <= 1) return null;
-    var k = clamp((zoom - 1) / 0.6), name = doc.getElementById('one-line');
-    var nb = name ? name.getBoundingClientRect() : null;
-    if (!nb || nb.bottom <= 0) return null;
-    if (isWide) { var x = mix(-400, nb.right + 4, k); return { axis: 'x', from: x, to: x + 110 }; }
-    if (!stage) return null;
-    var y = mix(-400, stage.top - sy - 24, k);
-    return { axis: 'y', from: y, to: y + 60 };
-  }
-
   var sea = null;
 
   function draw() {
@@ -404,46 +360,16 @@
     var box = canvas.getBoundingClientRect();
     var v = viewFor(place(sy, box.width, window.innerHeight), box.width, box.height, n, zoom);
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    // close in, every pixel costs hundreds of repetitions: draw a draft while things move, then the fair copy
-    v.res = (moving || filming) && (zoom > 1.5 || n > 100) ? Math.max(0.75, dpr * 0.5) : dpr;
-    v.mask = maskFor(sy, zoom);
+    // close in, a pixel costs about fifty repetitions and some hundreds: draw a draft while things move, then the fair copy
+    v.res = moving && (zoom > 1.5 || n > 100) ? Math.max(0.75, dpr * 0.5) : dpr;
     sea.draw(v);
   }
 
-  /* ---------- 5. the readout ---------- */
+  /* ---------- 5. the survey log ---------- */
 
-  var nowPlace = doc.getElementById('now-place');
-  var nowCount = doc.getElementById('now-count');
-  var nowScale = doc.getElementById('now-scale');
-
-  function describe() {
-    var node = state.node;
-    if (film) return 'A preview of the whole page';
-    if (intro) return 'Growing from one iteration';
-    if (state.done || !node) return 'Past the record, into the coast';
-    if (!node.up) return 'The first line';
-    var words = [], chain = [];
-    for (var x = node; x.up; x = x.up) chain.unshift(x);
-    words.push(chain[0].label);
-    if (chain[1]) words.push(chain[1].label);
-    if (chain[2]) words.push((chain[1].kids.indexOf(chain[2]) + 1) + ' of ' + chain[1].kids.length);
-    return words.join(', ');
-  }
-
-  function closer(zoom) {
-    if (zoom < 1.15) return 'The whole island';
-    var z = zoom < 10 ? Math.round(zoom * 10) / 10 : zoom < 100 ? Math.round(zoom) : Math.round(zoom / 10) * 10;
-    return String(z).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' times closer';
-  }
-
-  function report() {
-    var shown = Math.round(state.n);
-    if (nowCount) nowCount.textContent = shown + (shown === 1 ? ' iteration' : ' iterations');
-    if (nowPlace) nowPlace.textContent = describe();
-    if (nowScale) nowScale.textContent = closer(state.zoom);
+  function markRow() {
     each('[data-row]', function (row) {
-      var k = +row.getAttribute('data-row');
-      row.classList.toggle('here', !state.done && k === state.pass);
+      row.classList.toggle('here', !state.done && +row.getAttribute('data-row') === state.pass);
     });
   }
 
@@ -460,92 +386,40 @@
     }, 60);
   }
 
-  /* ---------- 6. the preview: the whole page in a few seconds ---------- */
-
-  var play = doc.getElementById('play'), playLabel = play ? play.textContent : '';
-
-  function filmAt(ms) {
-    var all = counts[DEPTH];
-    if (ms < GROW) return { n: Math.exp(Math.log(all) * ms / GROW), zoom: 1, busy: true };
-    var v = clamp((ms - GROW) / DIVE);
-    var zoom = Math.exp(Math.log(DEEP) * ease(v));
-    return {
-      n: zoom <= NEAR ? all : all + (LAST - all) * Math.log(zoom / NEAR) / Math.log(DEEP / NEAR),
-      zoom: zoom, busy: v < 1, over: ms > GROW + DIVE + HOLD
-    };
-  }
-
-  function startFilm() {
-    if (film || frozen || reduce.matches) return;
-    endIntro();
-    film = { start: now(), sy: null };
-    root.classList.add('playing');
-    if (play) play.textContent = 'Stop the preview';
-    if (!isWide && stage) {   // narrow: bring the island into view if the space it plays in is cut off above
-      var top = stage.top - window.pageYOffset;
-      if (top < 0 && stage.bottom - window.pageYOffset > 0) window.scrollTo({ top: stage.top - 12, behavior: 'smooth' });
-    }
-    request();
-  }
-
-  // The chart fades out, goes back to where the reader is, and fades in.
-  function endFilm() {
-    if (!film) return;
-    film = null; filming = false; frozen = true;
-    root.classList.remove('playing');
-    root.classList.add('cut');
-    if (play) play.textContent = playLabel;
-    window.setTimeout(function () { frozen = false; force = true; update(); root.classList.remove('cut'); }, 300);
-  }
+  /* ---------- 6. run ---------- */
 
   function endIntro() {
     if (!intro) return;
     intro = null;
-    root.classList.remove('counting');
     force = true;
   }
-
-  /* ---------- 7. run ---------- */
 
   var queued = false, force = true;
 
   function update() {
     queued = false;
-    if (frozen) return;
     var sy = window.pageYOffset, y = sy + readLine();
     // 1 while the chart is still at its opening size, 0 once it has settled behind or beside the text
     var open = 1 - ease(clamp(sy / (window.innerHeight * 0.6)));
     var here = hereAt(y), it, ms;
-    if (film) {
-      ms = now() - film.start;
-      if (ms > 1100 && film.sy === null) film.sy = sy;   // after that, scrolling away ends the preview
-      it = filmAt(ms);
-      if (it.over || (film.sy !== null && Math.abs(sy - film.sy) > 40)) { endFilm(); return; }
-      if (filming && !it.busy) force = true;             // it has arrived: draw the fair copy
-      filming = it.busy;
-      request();
-    } else {
-      it = iterationsAt(here, y, open);
-      if (intro) {   // the page opens with the island growing to what this point of the page calls for
-        if (intro.start === null) intro.start = now() + 250;
-        ms = now() - intro.start;
-        it.n = Math.min(it.n, Math.exp(Math.log(counts[DEPTH]) * clamp(ms / INTRO)));
-        if (ms > INTRO + 1200 || here.pass > 0) endIntro(); else request();
-      }
+    it = iterationsAt(here, y, open);
+    if (intro) {   // the page opens with the island growing to what this point of the page calls for
+      if (intro.start === null) intro.start = now() + 250;
+      ms = now() - intro.start;
+      it.n = Math.min(it.n, Math.exp(Math.log(counts[DEPTH]) * clamp(ms / INTRO)));
+      if (ms > INTRO + 1200 || here.pass > 0) endIntro(); else request();
     }
     var clear = clearAt(sy);
     var moved = Math.abs(it.n - state.n) > 0.002 || Math.abs(it.zoom / state.zoom - 1) > 0.0005 ||
                 Math.abs(open - state.open) > 0.0005 || Math.abs(clear - state.clear) > 0.0005 || (!isWide && open > 0);
-    var said = Math.round(it.zoom * 10) !== Math.round(state.zoom * 10);
-    var told = here.node !== state.node || here.done !== state.done || Math.round(it.n) !== Math.round(state.n) || said;
-    if (!force && !moved && !told) return;
-    var redraw = force || moved, retell = force || told;
+    var elsewhere = here.pass !== state.pass || here.done !== state.done;
+    if (!force && !moved && !elsewhere) return;
+    var redraw = force || moved, remark = force || elsewhere;
     force = false;
     state.n = it.n; state.zoom = it.zoom; state.open = open; state.clear = clear;
-    state.node = here.node; state.pass = here.pass; state.done = here.done;
-    root.classList.toggle('settled', open < 0.35);
+    state.pass = here.pass; state.done = here.done;
     if (redraw) draw();
-    if (retell) report();
+    if (remark) markRow();
   }
   function request() { if (!queued) { queued = true; window.requestAnimationFrame(update); } }
 
@@ -558,8 +432,7 @@
 
   function relayout() {
     isWide = wide.matches;
-    if (play) play.hidden = reduce.matches;
-    if (reduce.matches) { endFilm(); endIntro(); }
+    if (reduce.matches) endIntro();
     readColours(); measurePage();
     force = true; request();
   }
@@ -574,15 +447,12 @@
   if (!sea) { root.classList.add('no-gl'); return; }   // the stylesheet falls back to a plain page with a still
 
   isWide = wide.matches;
-  if (play) play.hidden = reduce.matches;
   readColours();
   fillNumbers();
   measurePage();
-  if (!reduce.matches && window.pageYOffset < 8) { intro = { start: null }; root.classList.add('counting'); }
+  if (!reduce.matches && window.pageYOffset < 8) intro = { start: null };
   update();
 
-  if (play) play.addEventListener('click', function () { if (film) endFilm(); else startFilm(); });
-  doc.addEventListener('keydown', function (e) { if (film && e.key === 'Escape') endFilm(); });
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', relayout);
   window.addEventListener('load', relayout);

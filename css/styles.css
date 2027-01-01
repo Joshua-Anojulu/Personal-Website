@@ -28,8 +28,8 @@
   color-scheme: light;
 }
 
-/* night chart: the dimmed palette a bridge display switches to after dark */
-@media (prefers-color-scheme: dark) {
+/* night chart: the dimmed palette a bridge display switches to after dark. Paper stays white. */
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #0C151E;
     --shallows: #173446;
@@ -95,6 +95,10 @@ a:hover { color: var(--magenta); }
 }
 
 h1, h2, h3, h4, h5, p, ul, ol, table { margin: 0; }
+
+/* text set twice as large on a phone: a long word breaks, and no column grows past the screen */
+body { overflow-wrap: break-word; }
+.sentences, .group, .project, .entry, .lines, .pub-set, .notes, .note { grid-template-columns: minmax(0, 1fr); }
 
 .skip {
   position: absolute;
@@ -196,23 +200,8 @@ h1 {
   overflow-wrap: anywhere;
 }
 .button-solid { background: var(--ink); color: var(--paper); }
-button.button { color: var(--ink); cursor: pointer; }
 .button-solid:hover { background: var(--magenta); border-color: var(--magenta); color: var(--paper); }
 .button-line:hover { border-color: var(--magenta); }
-
-/* the preview control: a play mark, which becomes a stop mark while the preview runs */
-.play::before {
-  content: "";
-  display: inline-block;
-  width: 0;
-  height: 0;
-  margin-right: 0.55rem;
-  border-style: solid;
-  border-width: 0.36em 0 0.36em 0.6em;
-  border-color: transparent transparent transparent currentColor;
-}
-.playing .play::before { width: 0.64em; height: 0.64em; border: 0; background: currentColor; }
-.play-row:not(:has(button:not([hidden]))) { display: none; }
 
 /* ---------- three sentences ---------- */
 
@@ -325,7 +314,7 @@ button.button { color: var(--ink); cursor: pointer; }
   max-width: 24rem;
   margin-block: 0.4rem;
   border-collapse: collapse;
-  font: 400 0.98rem/1.35 var(--data);
+  font: 400 min(0.98rem, 6.2vw)/1.35 var(--data);   /* the second size only counts on a phone with large text */
   font-variant-numeric: tabular-nums;
 }
 .log caption {
@@ -334,7 +323,7 @@ button.button { color: var(--ink); cursor: pointer; }
   font-weight: 600;
   letter-spacing: 0.04em;
 }
-.log th, .log td { padding: 0.3rem 0 0.3rem 1rem; text-align: right; font-weight: 400; white-space: nowrap; }
+.log th, .log td { padding: 0.3rem 0 0.3rem 0.8rem; text-align: right; font-weight: 400; overflow-wrap: normal; }
 .log th:first-child { padding-left: 0; text-align: left; }
 .log thead th { font-weight: 500; color: var(--ink-soft); border-bottom: 1px solid var(--ink-soft); }
 .log tbody tr:last-child > * { border-bottom: 1px solid var(--ink-soft); }
@@ -353,7 +342,7 @@ body::before {   /* on a phone with a notch, keep the band above the page the co
 /* ---------- without the live chart ---------- */
 
 /* No script, or no graphics context: the page is a plain document, and wide screens get a still. */
-.sea, .stage, .plate, .still, .readout, .how-live { display: none; }
+.sea, .stage, .plate, .still, .how-live { display: none; }
 .js:not(.no-gl) .how-live { display: block; }
 .js:not(.no-gl) .how-still { display: none; }
 
@@ -388,44 +377,15 @@ body::before {   /* on a phone with a notch, keep the band above the page the co
   height: 100%;
   height: 100lvh;
 }
-/* when the preview ends, the chart fades out and comes back where the reader is */
-.cut .sea { opacity: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .sea { transition: opacity 0.26s ease; }
-}
-
 .js:not(.no-gl) .pass, .js:not(.no-gl) .site-footer { border-top: 0; }
 
 /* stretches with no text, where the chart has the screen to itself */
 .js:not(.no-gl) .plate { display: block; height: 130vh; }
 .js:not(.no-gl) .plate-end { height: 88vh; }
 
-/* the readout: what the chart shows at this point of the page */
-.js:not(.no-gl) .readout {
-  display: grid;
-  position: fixed;
-  z-index: 4;
-  margin: 0;
-  background: var(--paper);
-  font: 400 0.9rem/1.3 var(--data);
-  color: var(--ink-soft);
-  opacity: 0;
-  pointer-events: none;
-}
-.js:not(.no-gl).settled .readout, .js:not(.no-gl).playing .readout, .js:not(.no-gl).counting .readout { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .readout { transition: opacity 0.35s ease-out; }
-}
-.now-count {
-  font: 400 1.6rem/1.1 var(--display);
-  color: var(--magenta);
-  font-variant-numeric: tabular-nums;
-}
-.now-place, .now-scale { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
 /* ---------- narrow screens: the island sits behind the text, and shows between the blocks ---------- */
 
-@media (max-width: 61.98rem) {
+@media screen and (max-width: 61.98rem) {
   .js:not(.no-gl) {
     --window: clamp(6.5rem, 19vh, 11.5rem);   /* open chart between two blocks of text */
     --window-s: clamp(3.5rem, 8vh, 5rem);     /* and between the blocks of the record, where the chart is close in */
@@ -465,24 +425,11 @@ body::before {   /* on a phone with a notch, keep the band above the page the co
   .js:not(.no-gl) .plate-end { height: 78vh; }
   .js:not(.no-gl) .site-footer { padding-block: 0.95rem 1rem; }
   .js:not(.no-gl) .group-name { border-bottom: 0; padding-bottom: 0.95rem; }
-
-  /* the readout is a bar along the bottom edge */
-  .js:not(.no-gl) .readout {
-    inset: auto 0 0;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 0.9rem;
-    align-items: baseline;
-    padding: 0.4rem var(--gutter-right) calc(0.45rem + env(safe-area-inset-bottom, 0px)) var(--gutter-left);
-    border-top: 1px solid var(--rule);
-  }
-  .js:not(.no-gl) .now-count { font-size: 1.25rem; }
-  .js:not(.no-gl) .now-scale { text-align: right; }
-  .js:not(.no-gl) .now-place { grid-column: 1 / -1; }
 }
 
 /* ---------- wide screens: the text keeps to the left, the island to the right ---------- */
 
-@media (min-width: 62rem) {
+@media screen and (min-width: 62rem) {
   html { scroll-padding-top: calc(34vh - 1.5rem); }   /* link targets land just above the line the chart reads from */
 
   .js:not(.no-gl) { --measure: clamp(27rem, 39vw, 36rem); }
@@ -495,7 +442,7 @@ body::before {   /* on a phone with a notch, keep the band above the page the co
 
   /* the name is lettered across the coast */
   h1 { font-size: clamp(4.5rem, 1.2rem + 8vw, 9.25rem); white-space: nowrap; }
-  .lede { max-width: 21em; }
+  .lede { position: relative; z-index: 1; max-width: 21em; }   /* above the soft edge of the block below */
   .pass-first { padding-top: clamp(2.5rem, 12vh, 7rem); }
 
   /* each section is one sheet of clear paper laid on the chart, with soft edges */
@@ -514,20 +461,24 @@ body::before {   /* on a phone with a notch, keep the band above the page the co
   }
   .js:not(.no-gl) .plate + .sheet { margin-top: 0; }
   .js:not(.no-gl) .site-footer { padding: 1rem 1.25rem 1.5rem; margin-inline: -1.25rem; background: var(--paper); box-shadow: 0 0 1.6rem 1.5rem var(--paper); }
-
-  /* the readout sits in the top corner of the chart */
-  .js:not(.no-gl) .readout {
-    top: 1.25rem;
-    right: 1.5rem;
-    gap: 0.1rem;
-    max-width: 20rem;
-    padding: 0.55rem 0.85rem 0.6rem;
-    box-shadow: 0 0 0.9rem 0.6rem var(--paper);
-  }
 }
 
 /* on paper the page is the text; the chart stays on the screen */
 @media print {
-  .sea, .stage, .plate, .readout, .still { display: none !important; }
-  .page { display: block; }
+  .sea, .stage, .plate, .still, .how, .jump, .skip { display: none !important; }
+  @page { margin: 0.7in; }
+  html { font-size: 9.5pt; }
+  :root { --measure: 100%; }
+  .js .log tr.here > * { color: inherit; font-weight: 400; }   /* nobody has scrolled to a row on paper */
+  .button-solid { background: none; color: var(--ink); }        /* browsers leave backgrounds out on paper */
+  /* Chrome can break a grid between two pages in the middle of a row, and print the next row over it */
+  .page, .group, .project, .entry, .lines, .pub-set, .sentences, .notes, .note { display: block; }
+  .pass, .pass-first { padding-block: 1.5rem 0; }
+  .pass-head { margin-bottom: 1rem; }
+  .sentence, .project, .entry, .note, .pub-set { margin-bottom: 0.9rem; }
+  .group + .group { margin-top: 1.5rem; }
+  .group-name { margin-bottom: 0.9rem; }
+  .lines li { margin-top: 0.35rem; }
+  .lines li, .sentence, .project, .log { break-inside: avoid; }
+  h2, h3, h4, h5, .where { break-after: avoid; }
 }

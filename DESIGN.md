@@ -33,14 +33,15 @@ Rules for the chart:
   land after N iterations is every point whose smooth escape level is above N. Nothing is
   added to the coast by hand.
 - The iterations come from the page. Each entry is one iteration, and the script counts the
-  entries in the markup: 1 line, 3 sentences, 22 projects, 81 lines of record. Add an entry
+  entries in the markup: 1 line, 3 sentences, 24 projects, 87 lines of record. Add an entry
   and the island gains an iteration.
 - The first screen is the exception, and it says so. When the page opens, the island grows
-  from one iteration to the last count (81) in about four seconds and rests there, so the
+  from one iteration to the last count (87) in about four seconds and rests there, so the
   page lands on the finished island and not on an egg. As the first screen scrolls away the
   count winds back to 1, and the reading starts from there. The opening paragraph tells the
   reader this.
-- Every earlier coast stays on the chart as a depth contour. On the land, the green fringe is
+- Earlier coasts stay on the chart as depth contours, where there is room between them for a
+  line. On the land, the green fringe is
   the ground the next iteration removes, the faint lines are the next few coasts, and the buff
   ground is what survives every iteration the chart tries (160 for the whole island, 80 more
   than the count once it has moved in). That is the set itself, to within the width of a line.
@@ -146,7 +147,9 @@ have been told anything the record does not support.
   water.
 - `prefers-reduced-motion` turns off smooth scrolling, the growth when the page opens, the
   move in on the coast and the glide to the middle of the window: the
-  chart shows the whole island throughout and changes one whole iteration at a time.
-- Close in, every pixel costs hundreds of repetitions. While the page is moving the chart
-  draws a draft at half resolution, and the fair copy when it stops.
+  chart shows the whole island throughout. Its detail changes in steps: back to the smooth outline
+  as soon as one begins to scroll, and then with each entry. It still shrinks from its opening
+  size as the first screen scrolls away.
+- Close in, a pixel costs about fifty repetitions, and some cost hundreds. While the page is
+  moving the chart draws more coarsely, and the fair copy when it stops.
 - Text contrast at least 4.5:1 in both palettes.
