@@ -14,7 +14,7 @@ the page and two buttons, Email me and Check out my GitHub.](docs/site.png)
 
 The whole site is one HTML file, one stylesheet and one script: 84 KB together, with no framework
 and nothing to build. The island is not a picture. The browser works it out while you read. The
-land areas the page prints beside it, 12.5 after one iteration and 1.56 after eighty, are counted
+land areas the page prints beside it, 12.5 after one iteration and 1.55 after eighty-one, are counted
 with the same formula, written a second time for that purpose. A test repeats the count, so the
 printed numbers cannot drift away from the formula.
 
@@ -33,8 +33,8 @@ detail as the entries go by, until the whole coast is lace. Through the record t
 in on one bay, and the page ends inside a spiral of coastline.](docs/reading.gif)
 
 Watch the coast rather than the text. The chart stands at twenty-two iterations when the
-projects end and at eighty when the record does, because there are twenty-two projects and eighty
-lines of record.
+projects end and at eighty-one when the record does, because there are twenty-two projects and
+eighty-one lines of record.
 
 That is the point my research keeps returning to: what a result says depends on how finely you
 measure it.

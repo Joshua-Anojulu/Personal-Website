@@ -62,14 +62,14 @@ test('every file the README points at is in the repository', () => {
 test('the land areas the README quotes are the ones the chart measures', () => {
   const first = site.landArea(counts[0]), last = site.landArea(counts[counts.length - 1]);
   assert.equal(said(/([\d.]+)\s+after\s+one\s+iteration/, 'the land area after one iteration')[1], first.toFixed(1));
-  assert.equal(said(/([\d.]+)\s+after\s+eighty/, 'the land area after eighty iterations')[1], last.toFixed(2));
+  assert.equal(said(/([\d.]+)\s+after\s+eighty-one/, 'the land area after eighty-one iterations')[1], last.toFixed(2));
 });
 
 test('the README counts the entries the page holds', () => {
   assert.equal(counts[2], 22,
     'the README says twenty-two iterations when the projects end; the page now holds a different number');
-  assert.equal(counts[3], 80,
-    'the README says eighty iterations and "after eighty"; the record now holds a different number of lines');
+  assert.equal(counts[3], 81,
+    'the README says eighty-one iterations and "after eighty-one"; the record now holds a different number of lines');
 });
 
 test('how much closer the page ends up is the number the script dives to', () => {

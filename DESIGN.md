@@ -33,10 +33,10 @@ Rules for the chart:
   land after N iterations is every point whose smooth escape level is above N. Nothing is
   added to the coast by hand.
 - The iterations come from the page. Each entry is one iteration, and the script counts the
-  entries in the markup: 1 line, 3 sentences, 22 projects, 80 lines of record. Add an entry
+  entries in the markup: 1 line, 3 sentences, 22 projects, 81 lines of record. Add an entry
   and the island gains an iteration.
 - The first screen is the exception, and it says so. When the page opens, the island grows
-  from one iteration to the last count (80) in about four seconds and rests there, so the
+  from one iteration to the last count (81) in about four seconds and rests there, so the
   page lands on the finished island and not on an egg. As the first screen scrolls away the
   count winds back to 1, and the reading starts from there. The opening paragraph tells the
   reader this.
