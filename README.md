@@ -51,7 +51,6 @@ measure it.
 - `papers/` has four accepted papers, each with a note on its first page saying where it
   appeared and which version this is.
 - [`DESIGN.md`](DESIGN.md) is the contract for all of it. Read it before changing the page.
-  `PLAN.md` and `PLAN-REVIEW-LOG.md` describe an earlier design and are kept for history.
 
 Four decisions are worth knowing about before you change anything.
 
@@ -88,8 +87,7 @@ is just closer to what GitHub Pages does.
 ## How it is deployed
 
 GitHub Pages serves the `main` branch as it is: push to it and the live site changes. There is no
-build step, and the empty file `.nojekyll` keeps Pages from making web pages out of `DESIGN.md` and
-the two `PLAN` files.
+build step, and the empty file `.nojekyll` keeps Pages from making a web page out of `DESIGN.md`.
 
 ## Tests
 
