@@ -119,12 +119,6 @@ def smooth_level(c, most):
     return level
 
 
-def blocks(values, size=8):
-    rows, columns = values.shape[0] // size, values.shape[1] // size
-    cut = values[:rows * size, :columns * size].reshape(rows, size, columns, size, -1)
-    return cut.transpose(0, 2, 1, 3, 4).reshape(rows, columns, size * size, -1)
-
-
 @pytest.mark.parametrize("last_entry, iterations", [
     ('[data-pass="1"] [data-node]', 3), ('[data-pass="2"] [data-node]', 24), ('[data-pass="3"] [data-of] li', 87),
 ])
@@ -141,15 +135,15 @@ def test_the_chart_on_the_screen_is_the_set_after_that_many_iterations(visit, la
     across, up = np.meshgrid(np.arange(width) + 0.5, height - np.arange(height) - 0.5)
     (x, y), (re, im), (scale,) = handed["uOrigin"], handed["uCenter"], handed["uUpp"]
     points = (re - (up - y) * scale) + 1j * (im + (across - x) * scale)
-    land = blocks(smooth_level(points, iterations + 6) > iterations)[..., 0]
-    all_land, all_sea = land.all(axis=2), ~land.any(axis=2)
-    assert all_land.sum() > 1000 and all_sea.sum() > 1000
+    land = smooth_level(points, iterations + 6) > iterations
+    assert 60_000 < land.sum() < land.size / 2
     assert not (land[[0, -1]].any() or land[:, [0, -1]].any()), "the whole island has to fit into the window"
 
-    usual = np.median(blocks(seen), axis=2)   # of each square, so the thin lines between the coasts don't count
-    warm = usual[..., 0] > usual[..., 2] + 4   # land is buff or green, with more red than blue, and water is blue
-    wrong = (all_land & ~warm) | (all_sea & warm)
-    assert wrong.sum() == 0, f"{wrong.sum()} of {(all_land | all_sea).sum()} squares have the wrong colour"
+    warm = seen[..., 0] > seen[..., 2] + 4     # land is buff or green, with more red than blue, and water is blue
+    # Right at the coast two machines may differ by a few pixels. With 1.002 c in the shader it is more than 900.
+    flooded, drained = (land & ~warm).sum(), (~land & warm).sum()
+    assert drained < 200, f"{drained} pixels of water look like land"
+    assert flooded < 0.02 * land.sum(), f"{flooded} of {land.sum()} pixels of land look like water, and not only the thin lines"
     assert page.problems == []
 
 
