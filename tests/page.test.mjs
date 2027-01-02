@@ -37,6 +37,17 @@ test('every file the page asks for is in the repository', () => {
   assert.deepEqual(missing, []);
 });
 
+test('GitHub serves the files as they are', () => {
+  // Without this file it would turn README.md and DESIGN.md into pages of the site.
+  assert.ok(fs.existsSync(path.join(repo, '.nojekyll')));
+});
+
+test('a fork is called a fork, in the short text and in the long one', () => {
+  const html = fs.readFileSync(path.join(repo, 'index.html'), 'utf8');
+  assert.match(html, /two for AI coding agents, one of them a fork,/);
+  assert.match(html, /plan-hardening<\/a>: my fork of Claudex Loop/);
+});
+
 test('nothing is fetched over plain http', () => {
   const insecure = all(root, el => /^http:/.test(el.attrs.href || '') || /^http:/.test(el.attrs.src || ''));
   assert.deepEqual(insecure.map(el => el.attrs.href || el.attrs.src), []);
@@ -78,9 +89,9 @@ test('the still of the island, for browsers without WebGL, is there in both pale
   const still = all(root, el => el.attrs.class === 'still')[0];
   assert.ok(still, 'the fallback figure is gone');
   const img = byTag(still, 'img')[0];
-  const dark = byTag(still, 'source')[0];
+  const dark = byTag(still, 'source').find(source => /dark/.test(source.attrs.media));
   assert.ok(fs.existsSync(path.join(repo, img.attrs.src)));
-  assert.ok(/dark/.test(dark.attrs.media), 'the night still is no longer chosen by prefers-color-scheme');
+  assert.ok(dark, 'the night still is no longer chosen by prefers-color-scheme');
   assert.ok(fs.existsSync(path.join(repo, dark.attrs.srcset)));
 });
 

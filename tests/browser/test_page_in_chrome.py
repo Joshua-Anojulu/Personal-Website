@@ -191,6 +191,26 @@ def test_without_the_chart_a_wide_screen_gets_the_still(visit, how):
     assert any("img/island" in url for url in page.asked)
 
 
+def test_a_phone_without_javascript_does_not_download_the_still(visit):
+    """It has no room for it. Without JavaScript a browser also ignores loading="lazy"."""
+    page = visit(width=390, java_script_enabled=False)
+    page.wait_for_timeout(500)
+    assert not page.is_visible(".still")
+    assert not any("img/island" in url for url in page.asked)
+
+
+@pytest.mark.parametrize("width, height", [(1280, 900), (390, 844)])
+def test_with_less_motion_the_outline_returns_after_a_third_of_the_first_screen(visit, width, height):
+    """DESIGN.md says so."""
+    page = visit(width=width, height=height, script=LISTEN, reduced_motion="reduce")
+    page.wait_for_function("window.handed.uN && window.handed.uN[0] === 87", timeout=10_000)
+    page.evaluate("document.documentElement.style.scrollBehavior = 'auto'")
+    for share, iterations in ((0.25, 87), (0.4, 1)):
+        page.evaluate("y => scrollTo(0, y)", round(height * share))
+        page.wait_for_timeout(600)
+        assert page.evaluate("window.handed.uN") == [iterations]
+
+
 # --- the text ---------------------------------------------------------------
 
 @pytest.mark.parametrize("width", [320, 390, 992, 1280])
@@ -236,6 +256,18 @@ LINES = """() => {
   }
   return found.sort((a, b) => a.top - b.top);
 }"""
+
+
+def test_on_paper_nothing_is_marked_and_no_heading_stands_alone(visit):
+    page = visit()
+    read_to(page, '[data-pass="2"] [data-node]')
+    page.emulate_media(media="print")
+    marked, others = (page.evaluate("""rows => [...document.querySelectorAll(rows)].flatMap(row => [...row.children])
+        .map(cell => { const s = getComputedStyle(cell); return s.color + ' ' + s.fontWeight; })""", rows)
+                      for rows in ("[data-row].here", "[data-row]:not(.here)"))
+    assert marked and set(marked) <= set(others), "the row one has scrolled to looks like all the others"
+    assert page.evaluate("""[...document.querySelectorAll('main h2, main h3, main h4, main h5')]
+        .filter(h => getComputedStyle(h).breakAfter !== 'avoid').length""") == 0
 
 
 def test_on_paper_it_is_a_document(visit):

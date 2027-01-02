@@ -148,8 +148,8 @@ have been told anything the record does not support.
 - `prefers-reduced-motion` turns off smooth scrolling, the growth when the page opens, the
   move in on the coast and the glide to the middle of the window: the
   chart shows the whole island throughout. Its detail changes in steps: back to the smooth outline
-  as soon as one begins to scroll, and then with each entry. It still shrinks from its opening
-  size as the first screen scrolls away.
+  when about a third of the first screen has gone by, and then with each entry. It still shrinks
+  from its opening size as the first screen scrolls away.
 - Close in, a pixel costs about fifty repetitions, and some cost hundreds. While the page is
   moving the chart draws more coarsely, and the fair copy when it stops.
 - Text contrast at least 4.5:1 in both palettes.
